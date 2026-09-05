@@ -2,10 +2,17 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
+import DashboardLayout from "./components/DashboardLayout";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import BookItYourself from "./pages/BookItYourself";
 import Home from "./pages/Home";
+import MemberDashboard from "./pages/MemberDashboard";
+import Policies from "./pages/Policies";
+
+function MemberRoute() {
+  return <DashboardLayout><MemberDashboard /></DashboardLayout>;
+}
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -13,6 +20,12 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/book-it-yourself"} component={BookItYourself} />
+      <Route path={"/member"} component={MemberRoute} />
+      <Route path={"/policies"} component={Policies} />
+      <Route path={"/privacy-policy"} component={Policies} />
+      <Route path={"/subscription-policy"} component={Policies} />
+      <Route path={"/cancellation-policy"} component={Policies} />
+      <Route path={"/refund-policy"} component={Policies} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

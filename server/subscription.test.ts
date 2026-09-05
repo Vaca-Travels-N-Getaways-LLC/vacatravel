@@ -18,13 +18,13 @@ describe("subscription", () => {
     expect(plans).toEqual([
       expect.objectContaining({
         key: "monthly",
-        priceId: "price_1TcYgPFpYSXZ00y3KPfdsL9U",
+        priceId: expect.stringMatching(/^price_/),
         unitAmount: 9_900,
         interval: "month",
       }),
       expect.objectContaining({
         key: "annual",
-        priceId: "price_1U2nnpFpYSXZ00y3vgRJAwyV",
+        priceId: expect.stringMatching(/^price_/),
         unitAmount: 25_000,
         interval: "year",
       }),

@@ -187,6 +187,11 @@ export default function BookItYourself() {
                     Billing
                   </button>
                 )}
+                {hasAccess && (
+                  <a href="/member" className="button-outline hidden sm:inline-flex">
+                    <Compass className="size-4" /> My planner
+                  </a>
+                )}
                 <button type="button" onClick={() => void logout()} className="grid size-11 place-items-center rounded-full border border-[#123d40]/15 text-[#123d40] transition hover:bg-white" aria-label="Sign out">
                   <LogOut className="size-4" />
                 </button>
@@ -276,6 +281,13 @@ export default function BookItYourself() {
               </p>
             </div>
 
+            {plansQuery.data?.[0]?.testMode && (
+              <div className="mx-auto mt-9 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#b8623e]/20 bg-[#fff8e8] px-5 py-4 text-left text-xs leading-5 text-[#744b38]">
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#b8623e]" />
+                <span><strong>Stripe sandbox is active.</strong> Checkout is for testing only and will not create a real charge. Live billing will begin only after the payment account is activated.</span>
+              </div>
+            )}
+
             {subscriptionLoading || confirmCheckoutMutation.isPending ? (
               <div className="mx-auto mt-14 flex max-w-2xl items-center justify-center gap-3 rounded-2xl bg-white/65 px-6 py-14 text-sm font-semibold text-[#496366]">
                 <Loader2 className="size-5 animate-spin text-[#b8623e]" /> Confirming your membership status…
@@ -297,6 +309,9 @@ export default function BookItYourself() {
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-col gap-3">
+                    <a href="/member" className="button-secondary-light justify-center">
+                      <Compass className="size-4" /> My saved trips
+                    </a>
                     <button type="button" onClick={() => plannerMutation.mutate()} disabled={plannerMutation.isPending} className="button-accent justify-center">
                       {plannerMutation.isPending ? <Loader2 className="size-4 animate-spin" /> : <ArrowUpRight className="size-4" />}
                       Open planner
@@ -365,7 +380,7 @@ export default function BookItYourself() {
                   ))}
                 </div>
                 <p className="mx-auto mt-7 max-w-3xl text-center text-xs leading-5 text-[#66797a]">
-                  Subscriptions renew automatically until canceled. Manage payment methods or cancel through the Stripe-hosted billing portal after subscribing. Prices shown in USD.
+                  Subscriptions renew automatically until canceled. Manage payment methods or cancel through the Stripe-hosted billing portal after subscribing. Prices shown in USD. By subscribing, you agree to the <a href="/subscription-policy" className="font-bold underline underline-offset-2">Subscription</a>, <a href="/cancellation-policy" className="font-bold underline underline-offset-2">Cancellation</a>, and <a href="/refund-policy" className="font-bold underline underline-offset-2">Refund</a> policies.
                 </p>
               </>
             )}
@@ -432,7 +447,7 @@ export default function BookItYourself() {
           </div>
           <div className="flex flex-col gap-3 pt-7 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
             <div><p>© {new Date().getFullYear()} Vaca Travels & Getaways LLC.</p><p className="mt-1">IA Seller of Travel Registration No. 784922</p></div>
-            <p>Partner availability and pricing may change until confirmed.</p>
+            <div className="flex flex-wrap gap-4"><a href="/privacy-policy" className="hover:text-white">Privacy</a><a href="/subscription-policy" className="hover:text-white">Subscriptions</a><a href="/cancellation-policy" className="hover:text-white">Cancellation</a><a href="/refund-policy" className="hover:text-white">Refunds</a></div>
           </div>
         </div>
       </footer>

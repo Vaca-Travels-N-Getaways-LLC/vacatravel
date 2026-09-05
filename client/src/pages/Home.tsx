@@ -740,6 +740,7 @@ export default function Home() {
                 <a href="#escapes" className="transition-colors hover:text-white">Escapes</a>
                 <a href="#services" className="transition-colors hover:text-white">Services</a>
                 <a href="/book-it-yourself" className="transition-colors hover:text-white">Book it yourself</a>
+                <a href="/policies" className="transition-colors hover:text-white">Customer policies</a>
                 <a href="#how-it-works" className="transition-colors hover:text-white">How it works</a>
                 <a href="#become-agent" className="transition-colors hover:text-white">Become a travel agent</a>
                 <a href="#about" className="transition-colors hover:text-white">About us</a>

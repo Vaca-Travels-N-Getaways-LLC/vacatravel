@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { date, index, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -27,4 +27,38 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+export const savedTrips = mysqlTable(
+  "savedTrips",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    title: varchar("title", { length: 160 }).notNull(),
+    destination: varchar("destination", { length: 160 }).notNull(),
+    startDate: date("startDate", { mode: "string" }),
+    endDate: date("endDate", { mode: "string" }),
+    status: mysqlEnum("status", ["dreaming", "researching", "booked", "completed"])
+      .default("dreaming")
+      .notNull(),
+    notes: text("notes"),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  },
+  table => [index("savedTrips_userId_idx").on(table.userId)]
+);
+
+export const planningNotes = mysqlTable(
+  "planningNotes",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    content: text("content").notNull(),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  },
+  table => [index("planningNotes_userId_idx").on(table.userId)]
+);
+
+export type SavedTrip = typeof savedTrips.$inferSelect;
+export type InsertSavedTrip = typeof savedTrips.$inferInsert;
+export type PlanningNote = typeof planningNotes.$inferSelect;
+export type InsertPlanningNote = typeof planningNotes.$inferInsert;

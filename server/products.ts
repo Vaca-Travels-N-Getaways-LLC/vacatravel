@@ -1,9 +1,13 @@
+export const STRIPE_TEST_MODE = process.env.STRIPE_SECRET_KEY?.startsWith("sk_test_") ?? false;
+
 export const SUBSCRIPTION_PLANS = {
   monthly: {
     key: "monthly",
     name: "Planner Monthly",
     description: "Subscriber access to the Book It Yourself travel planner.",
-    priceId: "price_1TcYgPFpYSXZ00y3KPfdsL9U",
+    priceId: STRIPE_TEST_MODE
+      ? "price_1UCL0gISj1hw03gw6oRq2TyN"
+      : "price_1TcYgPFpYSXZ00y3KPfdsL9U",
     unitAmount: 9_900,
     currency: "usd",
     interval: "month",
@@ -12,7 +16,9 @@ export const SUBSCRIPTION_PLANS = {
     key: "annual",
     name: "Planner Annual",
     description: "Annual subscriber access to the Book It Yourself travel planner.",
-    priceId: "price_1U2nnpFpYSXZ00y3vgRJAwyV",
+    priceId: STRIPE_TEST_MODE
+      ? "price_1UCL0gISj1hw03gwNUBHYzt5"
+      : "price_1U2nnpFpYSXZ00y3vgRJAwyV",
     unitAmount: 25_000,
     currency: "usd",
     interval: "year",

@@ -7,7 +7,8 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { ENV } from "./_core/env";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
-import { EXPEDITIONS_PARTNER_URL, getPlanByPriceId, SUBSCRIPTION_PLAN_LIST } from "./products";
+import { EXPEDITIONS_PARTNER_URL, getPlanByPriceId, STRIPE_TEST_MODE, SUBSCRIPTION_PLAN_LIST } from "./products";
+import { plannerRouter } from "./routers/planner";
 
 function getStripe() {
   if (!ENV.stripeSecretKey) {
@@ -37,9 +38,10 @@ export const appRouter = router({
       } as const;
     }),
   }),
+  planner: plannerRouter,
   subscription: router({
     plans: publicProcedure.query(() =>
-      SUBSCRIPTION_PLAN_LIST.map(({ priceId, ...plan }) => ({ ...plan, priceId }))
+      SUBSCRIPTION_PLAN_LIST.map(({ priceId, ...plan }) => ({ ...plan, priceId, testMode: STRIPE_TEST_MODE }))
     ),
     status: protectedProcedure.query(async ({ ctx }) => {
       const user = await getUserByOpenId(ctx.user.openId);

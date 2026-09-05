@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { planningNotes, savedTrips, type InsertPlanningNote, type InsertSavedTrip, InsertUser, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -118,4 +118,56 @@ export async function clearSubscriptionByStripeId(stripeSubscriptionId: string) 
     .update(users)
     .set({ stripeSubscriptionId: null })
     .where(eq(users.stripeSubscriptionId, stripeSubscriptionId));
+}
+
+export async function listSavedTrips(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return db.select().from(savedTrips).where(eq(savedTrips.userId, userId)).orderBy(desc(savedTrips.updatedAt));
+}
+
+export async function createSavedTrip(values: InsertSavedTrip) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(savedTrips).values(values);
+}
+
+export async function updateSavedTrip(
+  userId: number,
+  tripId: number,
+  values: Partial<Pick<InsertSavedTrip, "title" | "destination" | "startDate" | "endDate" | "status" | "notes">>
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(savedTrips).set(values).where(and(eq(savedTrips.id, tripId), eq(savedTrips.userId, userId)));
+}
+
+export async function deleteSavedTrip(userId: number, tripId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(savedTrips).where(and(eq(savedTrips.id, tripId), eq(savedTrips.userId, userId)));
+}
+
+export async function listPlanningNotes(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return db.select().from(planningNotes).where(eq(planningNotes.userId, userId)).orderBy(desc(planningNotes.updatedAt));
+}
+
+export async function createPlanningNote(values: InsertPlanningNote) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(planningNotes).values(values);
+}
+
+export async function updatePlanningNote(userId: number, noteId: number, content: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(planningNotes).set({ content }).where(and(eq(planningNotes.id, noteId), eq(planningNotes.userId, userId)));
+}
+
+export async function deletePlanningNote(userId: number, noteId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(planningNotes).where(and(eq(planningNotes.id, noteId), eq(planningNotes.userId, userId)));
 }
