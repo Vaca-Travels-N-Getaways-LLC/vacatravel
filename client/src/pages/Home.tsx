@@ -3,12 +3,15 @@ import {
   Anchor,
   ArrowRight,
   ArrowUpRight,
+  BriefcaseBusiness,
   CarFront,
   Check,
-  Compass,
+  ExternalLink,
   Facebook,
+  Globe2,
   Headphones,
   Hotel,
+  Laptop,
   Mail,
   MapPinned,
   Menu,
@@ -16,7 +19,9 @@ import {
   Phone,
   PlaneTakeoff,
   ShieldCheck,
+  ShipWheel,
   Sparkles,
+  UsersRound,
   X,
   Youtube,
 } from "lucide-react";
@@ -24,6 +29,63 @@ import {
 const PHONE_DISPLAY = "617-528-0206";
 const PHONE_LINK = "+16175280206";
 const EMAIL = "Vtng25@vacatravelgetawaysllc.com";
+
+const featuredOffers = [
+  {
+    eyebrow: "Virgin Voyages",
+    title: "Set sail differently",
+    description: "Explore adult-by-design sailings, oceanfront escapes, and memorable ports around the world.",
+    url: "https://virginvoyages.dll1.com/vaca-travels-getaways/landing/virgin-voyages/virgin-us-jul-2026/1/?utm_source=facebook&utm_medium=branchup&utm_campaign=virgin-us-jul-2026",
+    icon: Anchor,
+    theme: "bg-[#0d171e] text-white",
+    accent: "text-[#73d4d8]",
+  },
+  {
+    eyebrow: "British Virgin Islands",
+    title: "Feel the BVI love",
+    description: "Discover more than 60 islands and cays made for sailing, romance, family adventures, and blue-water days.",
+    url: "https://britishvirginislands.dll1.com/vaca-travels-getaways/landing/the-british-virgin-islands-tourist-board/bvi-jul-2026/2/?utm_source=facebook&utm_medium=branchup&utm_campaign=bvi-jul-2026",
+    icon: Globe2,
+    theme: "bg-[#d9eee9] text-[#123d40]",
+    accent: "text-[#16858a]",
+  },
+  {
+    eyebrow: "Las Vegas",
+    title: "Entertainment, elevated",
+    description: "Go beyond the expected with world-class dining, sports, shows, celebrations, and desert adventure.",
+    url: "https://lasvegasconvention.dll1.com/vaca-travels-getaways/landing/las-vegas-convention-visitors/vegas-jul-2026/0/?utm_source=facebook&utm_medium=branchup&utm_campaign=vegas-jul-2026",
+    icon: Sparkles,
+    theme: "bg-[#38223e] text-white",
+    accent: "text-[#f0a9bd]",
+  },
+  {
+    eyebrow: "Jamaica",
+    title: "Jet away to Jamaica",
+    description: "Come for the beaches and waterfalls; stay for the culture, flavor, music, warmth, and unmistakable island spirit.",
+    url: "https://jamaicatouristboard.dll1.com/vaca-travels-getaways/landing/jamaica-tourist-board/jtb-jul-2026/1/?utm_source=facebook&utm_medium=branchup&utm_campaign=jamaica-jul-2026",
+    icon: MapPinned,
+    theme: "bg-[#dfe8c8] text-[#123d40]",
+    accent: "text-[#3e784d]",
+  },
+  {
+    eyebrow: "CIE Tours",
+    title: "Stories across Europe",
+    description: "Experience Ireland, Scotland, Britain, Iceland, Italy, and Spain through expert-led, thoughtfully arranged journeys.",
+    url: "https://cietours.dll1.com/vaca-travels-getaways/landing/c-i-e-tours/cie-tours-us-jul-2026/0/?utm_source=facebook&utm_medium=branchup&utm_campaign=cie-tours-us-jul-2026",
+    icon: UsersRound,
+    theme: "bg-[#d6e2db] text-[#123d40]",
+    accent: "text-[#3d735d]",
+  },
+  {
+    eyebrow: "Explora Journeys",
+    title: "Ocean living, reimagined",
+    description: "Enter a refined world of oceanfront suites, thoughtful hospitality, and unhurried journeys aboard Explora III.",
+    url: "https://explorajourneys.dll1.com/vaca-travels-getaways/external/explora-journeys/explora-us-jul-2026/1/?utm_source=facebook&utm_medium=branchup&utm_campaign=explora-us-jul-2026-cobranded",
+    icon: ShipWheel,
+    theme: "bg-[#ded0bc] text-[#123d40]",
+    accent: "text-[#9c5d3c]",
+  },
+];
 
 const escapes = [
   {
@@ -103,19 +165,17 @@ function smsLink(message: string) {
 function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <a href="#top" className="group flex items-center gap-3" aria-label="Vaca Travels & Getaways home">
-      <span
-        className={`grid size-10 place-items-center rounded-full border transition-transform duration-200 group-hover:-rotate-6 ${
-          light ? "border-white/30 bg-white/10 text-white" : "border-[#0f5d62]/20 bg-[#e7f3ef] text-[#0f5d62]"
-        }`}
-      >
-        <Compass className="size-5" strokeWidth={1.7} />
-      </span>
-      <span className="leading-none">
-        <span className={`block font-display text-[1.28rem] font-semibold tracking-[-0.02em] ${light ? "text-white" : "text-[#123d40]"}`}>
-          Vaca Travels
+      <img
+        src="/manus-storage/vaca-logo-monogram_51136280.png"
+        alt=""
+        className="size-11 rounded-[0.65rem] object-cover shadow-sm transition-transform duration-200 group-hover:-rotate-3"
+      />
+      <span className="max-w-[205px] leading-tight sm:max-w-none">
+        <span className={`block font-display text-[1.02rem] font-semibold tracking-[-0.015em] sm:text-[1.12rem] ${light ? "text-white" : "text-[#123d40]"}`}>
+          Vaca Travels & Getaways LLC
         </span>
-        <span className={`mt-1 block text-[0.56rem] font-bold uppercase tracking-[0.28em] ${light ? "text-white/60" : "text-[#8b6545]"}`}>
-          & Getaways LLC
+        <span className={`mt-1 block text-[0.5rem] font-bold uppercase tracking-[0.25em] ${light ? "text-white/55" : "text-[#8b6545]"}`}>
+          Personalized travel planning
         </span>
       </span>
     </a>
@@ -152,9 +212,15 @@ export default function Home() {
       </a>
 
       <div className="bg-[#123d40] text-white">
-        <div className="container flex min-h-10 items-center justify-center gap-3 py-2 text-center text-[0.7rem] font-bold uppercase tracking-[0.16em] sm:text-xs">
-          <Sparkles className="hidden size-3.5 text-[#f1c98d] sm:block" />
-          Personalized travel planning, one unforgettable getaway at a time
+        <div className="container flex min-h-10 items-center justify-between gap-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.14em] sm:text-xs">
+          <span className="hidden items-center gap-3 text-white/75 sm:flex">
+            <Sparkles className="size-3.5 text-[#f1c98d]" />
+            Personalized travel planning, one unforgettable getaway at a time
+          </span>
+          <a href="#become-agent" className="mx-auto inline-flex items-center gap-2 text-[#f1c98d] transition-colors hover:text-white sm:mx-0">
+            Become a travel agent
+            <ArrowRight className="size-3.5" />
+          </a>
         </div>
       </div>
 
@@ -170,9 +236,10 @@ export default function Home() {
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
             {[
+              ["Offers", "#offers"],
               ["Escapes", "#escapes"],
               ["Services", "#services"],
-              ["How it works", "#how-it-works"],
+              ["Become an agent", "#become-agent"],
               ["About", "#about"],
             ].map(([label, href]) => (
               <a
@@ -230,9 +297,10 @@ export default function Home() {
             </div>
             <nav className="my-auto flex flex-col gap-4" aria-label="Mobile navigation">
               {[
+                ["Featured offers", "#offers"],
                 ["Escapes", "#escapes"],
                 ["Services", "#services"],
-                ["How it works", "#how-it-works"],
+                ["Become an agent", "#become-agent"],
                 ["About", "#about"],
               ].map(([label, href], index) => (
                 <a
@@ -327,6 +395,55 @@ export default function Home() {
                 </span>
               );
             })}
+          </div>
+        </section>
+
+        <section id="offers" className="section-pad bg-[#ebe3d6]">
+          <div className="container">
+            <div className="grid items-end gap-8 lg:grid-cols-[1fr_0.72fr]">
+              <div>
+                <p className="eyebrow">Featured travel inspiration</p>
+                <h2 className="section-title mt-4 max-w-4xl">A world of possibilities, <span className="italic text-[#b8623e]">one click away.</span></h2>
+              </div>
+              <div className="lg:justify-self-end">
+                <p className="max-w-xl text-base leading-7 text-[#496366]">
+                  Explore these hand-selected destination and cruise pages, then connect with Vaca Travels & Getaways LLC to turn inspiration into a trip built for you.
+                </p>
+                <p className="mt-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#8a6b55]">
+                  <ExternalLink className="size-3.5" /> Links open in a new window
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {featuredOffers.map(({ eyebrow, title, description, url, icon: Icon, theme, accent }, index) => (
+                <a
+                  key={title}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`group relative flex min-h-[320px] flex-col overflow-hidden rounded-[1.35rem] p-7 shadow-[0_16px_45px_rgba(18,61,64,0.08)] transition-transform duration-200 hover:-translate-y-1 sm:p-8 ${theme}`}
+                >
+                  <div className="absolute -right-16 -top-16 size-44 rounded-full border border-current opacity-10 transition-transform duration-500 group-hover:scale-110" />
+                  <div className="absolute -right-8 -top-8 size-28 rounded-full border border-current opacity-10" />
+                  <div className="relative flex items-start justify-between">
+                    <span className={`grid size-12 place-items-center rounded-full border border-current/15 bg-white/10 ${accent}`}>
+                      <Icon className="size-5" strokeWidth={1.7} />
+                    </span>
+                    <span className="font-display text-2xl italic opacity-35">0{index + 1}</span>
+                  </div>
+                  <div className="relative mt-auto pt-12">
+                    <p className={`text-[0.65rem] font-extrabold uppercase tracking-[0.22em] ${accent}`}>{eyebrow}</p>
+                    <h3 className="mt-3 max-w-sm font-display text-[2.1rem] font-semibold leading-[0.95] tracking-[-0.03em]">{title}</h3>
+                    <p className="mt-4 max-w-md text-sm leading-6 opacity-68">{description}</p>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold">
+                      Explore this offer
+                      <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -433,6 +550,72 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="become-agent" className="relative overflow-hidden bg-[#0d131f] py-24 text-white sm:py-32">
+          <div className="absolute -right-32 -top-32 size-[440px] rounded-full border border-[#40d3d0]/15" />
+          <div className="absolute -right-12 -top-12 size-[260px] rounded-full border border-[#7785ff]/15" />
+          <div className="container relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <div className="relative mx-auto w-full max-w-[440px]">
+              <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0d131f] shadow-[0_30px_80px_rgba(0,0,0,0.28)]">
+                <img
+                  src="/manus-storage/vaca-logo-lockup_77f5c24d.png"
+                  alt="Vaca Travels & Getaways LLC"
+                  className="h-auto w-full object-contain"
+                />
+              </div>
+              <div className="absolute -bottom-6 -right-3 rounded-2xl border border-white/10 bg-[#172231] px-5 py-4 shadow-xl sm:-right-8">
+                <p className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#40d3d0]">Start the conversation</p>
+                <p className="mt-1 font-display text-xl">No pressure. Real answers.</p>
+              </div>
+            </div>
+
+            <div>
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.23em] text-[#40d3d0]">
+                <span className="h-px w-10 bg-[#40d3d0]" />
+                Become a travel agent
+              </p>
+              <h2 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[0.92] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+                Love travel? Explore where it could <span className="italic text-[#8d9aff]">take you.</span>
+              </h2>
+              <p className="mt-7 max-w-2xl text-base leading-7 text-white/67">
+                Interested in building a path in travel? Connect directly with Vaca Travels & Getaways LLC to learn about current opportunities, ask questions, and understand the next steps before deciding whether it’s right for you.
+              </p>
+
+              <div className="mt-9 grid gap-4 sm:grid-cols-3">
+                {[
+                  [BriefcaseBusiness, "Explore the opportunity"],
+                  [Laptop, "Ask real questions"],
+                  [UsersRound, "Get clear next steps"],
+                ].map(([Icon, label]) => {
+                  const AgentIcon = Icon as typeof BriefcaseBusiness;
+                  return (
+                    <div key={label as string} className="rounded-xl border border-white/10 bg-white/[0.045] p-4">
+                      <AgentIcon className="size-5 text-[#40d3d0]" strokeWidth={1.7} />
+                      <p className="mt-4 text-xs font-bold leading-5 text-white/78">{label as string}</p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={smsLink("Hi Vaca Travels! I’m interested in becoming a travel agent. Please send me more information about the opportunity and next steps.")}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#40d3d0] px-6 text-sm font-extrabold text-[#0d131f] transition hover:bg-[#75e6e2] active:scale-[0.97]"
+                >
+                  <MessageCircle className="size-4" />
+                  Ask about becoming an agent
+                </a>
+                <a
+                  href={`mailto:${EMAIL}?subject=${encodeURIComponent("Become a Travel Agent Inquiry")}`}
+                  className="button-secondary-light"
+                >
+                  <Mail className="size-4" />
+                  Email recruitment inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="about" className="section-pad relative overflow-hidden bg-[#f7f3ea]">
           <div className="container">
             <div className="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
@@ -518,7 +701,13 @@ export default function Home() {
         <div className="container">
           <div className="grid gap-12 border-b border-white/12 pb-14 md:grid-cols-[1.25fr_0.75fr_1fr]">
             <div>
-              <BrandMark light />
+              <a href="#top" aria-label="Vaca Travels & Getaways LLC home" className="inline-block overflow-hidden rounded-xl">
+                <img
+                  src="/manus-storage/vaca-logo-lockup_77f5c24d.png"
+                  alt="Vaca Travels & Getaways LLC"
+                  className="h-auto w-[250px] bg-[#0d131f] object-contain"
+                />
+              </a>
               <p className="mt-6 max-w-sm text-sm leading-6 text-white/58">
                 Personalized travel planning for vacations, cruises, resorts, flights, car rentals, and unforgettable getaways.
               </p>
@@ -547,9 +736,11 @@ export default function Home() {
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#f1c98d]">Explore</p>
               <nav className="mt-6 flex flex-col gap-3 text-sm text-white/65" aria-label="Footer navigation">
+                <a href="#offers" className="transition-colors hover:text-white">Featured offers</a>
                 <a href="#escapes" className="transition-colors hover:text-white">Escapes</a>
                 <a href="#services" className="transition-colors hover:text-white">Services</a>
                 <a href="#how-it-works" className="transition-colors hover:text-white">How it works</a>
+                <a href="#become-agent" className="transition-colors hover:text-white">Become a travel agent</a>
                 <a href="#about" className="transition-colors hover:text-white">About us</a>
               </nav>
             </div>
@@ -571,7 +762,10 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col gap-4 pt-7 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Vaca Travels & Getaways LLC. All rights reserved.</p>
+            <div>
+              <p>© {new Date().getFullYear()} Vaca Travels & Getaways LLC. All rights reserved.</p>
+              <p className="mt-1">IA Seller of Travel Registration No. 784922</p>
+            </div>
             <p>Travel availability and pricing are subject to change until confirmed.</p>
           </div>
         </div>
