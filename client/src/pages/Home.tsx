@@ -237,8 +237,8 @@ export default function Home() {
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
             {[
               ["Offers", "#offers"],
-              ["Escapes", "#escapes"],
               ["Services", "#services"],
+              ["Book it yourself", "/book-it-yourself"],
               ["Become an agent", "#become-agent"],
               ["About", "#about"],
             ].map(([label, href]) => (
@@ -298,8 +298,8 @@ export default function Home() {
             <nav className="my-auto flex flex-col gap-4" aria-label="Mobile navigation">
               {[
                 ["Featured offers", "#offers"],
-                ["Escapes", "#escapes"],
                 ["Services", "#services"],
+                ["Book it yourself", "/book-it-yourself"],
                 ["Become an agent", "#become-agent"],
                 ["About", "#about"],
               ].map(([label, href], index) => (
@@ -739,6 +739,7 @@ export default function Home() {
                 <a href="#offers" className="transition-colors hover:text-white">Featured offers</a>
                 <a href="#escapes" className="transition-colors hover:text-white">Escapes</a>
                 <a href="#services" className="transition-colors hover:text-white">Services</a>
+                <a href="/book-it-yourself" className="transition-colors hover:text-white">Book it yourself</a>
                 <a href="#how-it-works" className="transition-colors hover:text-white">How it works</a>
                 <a href="#become-agent" className="transition-colors hover:text-white">Become a travel agent</a>
                 <a href="#about" className="transition-colors hover:text-white">About us</a>
