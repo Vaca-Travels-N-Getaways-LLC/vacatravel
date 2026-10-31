@@ -7,6 +7,7 @@ import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
 import "./index.css";
+import { installSeasonalTheme } from "./lib/seasonalTheme";
 
 const queryClient = new QueryClient();
 
@@ -71,6 +72,9 @@ const trpcClient = trpc.createClient({
     }),
   ],
 });
+
+const removeSeasonalTheme = installSeasonalTheme();
+if (import.meta.hot) import.meta.hot.dispose(removeSeasonalTheme);
 
 createRoot(document.getElementById("root")!).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>

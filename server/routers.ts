@@ -7,7 +7,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { ENV } from "./_core/env";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
-import { EXPEDITIONS_PARTNER_URL, getPlanByPriceId, STRIPE_TEST_MODE, SUBSCRIPTION_PLAN_LIST } from "./products";
+import { EXPEDITIONS_PARTNER_URL, getPlanByPriceId } from "./products";
 import { plannerRouter } from "./routers/planner";
 
 function getStripe() {
@@ -39,10 +39,12 @@ export const appRouter = router({
     }),
   }),
   planner: plannerRouter,
+  booking: router({
+    partner: publicProcedure.query(() => ({ url: EXPEDITIONS_PARTNER_URL })),
+  }),
   subscription: router({
-    plans: publicProcedure.query(() =>
-      SUBSCRIPTION_PLAN_LIST.map(({ priceId, ...plan }) => ({ ...plan, priceId, testMode: STRIPE_TEST_MODE }))
-    ),
+    // Retired website offer catalog. Existing Stripe subscriptions are untouched.
+    plans: publicProcedure.query(() => []),
     status: protectedProcedure.query(async ({ ctx }) => {
       const user = await getUserByOpenId(ctx.user.openId);
       if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User account not found" });
@@ -68,58 +70,14 @@ export const appRouter = router({
         return { hasAccess: false, status: "unavailable", planKey: null, cancelAtPeriodEnd: false };
       }
     }),
+    // Prevent stale pages from starting a new paid Book It Yourself subscription.
     createCheckout: protectedProcedure
       .input(z.object({ priceId: z.string() }))
-      .mutation(async ({ ctx, input }) => {
-        const plan = getPlanByPriceId(input.priceId);
-        if (!plan) throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown subscription plan" });
-
-        const user = await getUserByOpenId(ctx.user.openId);
-        if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User account not found" });
-
-        const stripe = getStripe();
-        if (user.stripeSubscriptionId) {
-          try {
-            const existing = await stripe.subscriptions.retrieve(user.stripeSubscriptionId);
-            if (existing.status === "active" || existing.status === "trialing") {
-              throw new TRPCError({ code: "CONFLICT", message: "You already have an active planner subscription" });
-            }
-          } catch (error) {
-            if (error instanceof TRPCError) throw error;
-            console.warn("[Subscription] Stored subscription could not be verified; continuing to checkout");
-          }
-        }
-
-        let customerId = user.stripeCustomerId;
-        if (!customerId) {
-          const customer = await stripe.customers.create({
-            email: user.email ?? undefined,
-            name: user.name ?? undefined,
-            metadata: { user_id: String(user.id) },
-          });
-          customerId = customer.id;
-          await updateUserStripeIdentifiers(user.id, { stripeCustomerId: customerId });
-        }
-
-        const origin = requestOrigin(ctx.req as unknown as { protocol: string; headers: Record<string, unknown> });
-        const session = await stripe.checkout.sessions.create({
-          mode: "subscription",
-          customer: customerId,
-          line_items: [{ price: plan.priceId, quantity: 1 }],
-          allow_promotion_codes: true,
-          client_reference_id: String(user.id),
-          metadata: {
-            user_id: String(user.id),
-            customer_email: user.email ?? "",
-            customer_name: user.name ?? "",
-          },
-          subscription_data: { metadata: { user_id: String(user.id) } },
-          success_url: `${origin}/book-it-yourself?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
-          cancel_url: `${origin}/book-it-yourself?checkout=cancelled`,
+      .mutation(() => {
+        throw new TRPCError({
+          code: "METHOD_NOT_SUPPORTED",
+          message: "Book It Yourself subscriptions are no longer offered. Booking access is public.",
         });
-
-        if (!session.url) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Checkout URL unavailable" });
-        return { url: session.url };
       }),
     confirmCheckout: protectedProcedure
       .input(z.object({ sessionId: z.string().startsWith("cs_") }))
@@ -141,21 +99,8 @@ export const appRouter = router({
         await updateUserStripeIdentifiers(user.id, { stripeCustomerId, stripeSubscriptionId });
         return { confirmed: true } as const;
       }),
-    openPlanner: protectedProcedure.mutation(async ({ ctx }) => {
-      const user = await getUserByOpenId(ctx.user.openId);
-      if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User account not found" });
-      if (user.role === "admin") return { url: EXPEDITIONS_PARTNER_URL };
-      if (!user.stripeSubscriptionId) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "An active planner subscription is required" });
-      }
-
-      const subscription = await getStripe().subscriptions.retrieve(user.stripeSubscriptionId);
-      if (subscription.status !== "active" && subscription.status !== "trialing") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Your planner subscription is not active" });
-      }
-
-      return { url: EXPEDITIONS_PARTNER_URL };
-    }),
+    // Compatibility endpoint for existing links; no account or payment is required.
+    openPlanner: publicProcedure.mutation(() => ({ url: EXPEDITIONS_PARTNER_URL })),
     createPortal: protectedProcedure.mutation(async ({ ctx }) => {
       const user = await getUserByOpenId(ctx.user.openId);
       if (!user?.stripeCustomerId) {

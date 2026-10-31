@@ -25,8 +25,7 @@ export const SUBSCRIPTION_PLANS = {
   },
 } as const;
 
-export const EXPEDITIONS_PARTNER_URL =
-  "https://www.expeditions.com?insider=g285k-vaca-travels--getaways-llc";
+export { EXPEDITIONS_PARTNER_URL } from "../shared/booking";
 
 export type SubscriptionPlan = (typeof SUBSCRIPTION_PLANS)[keyof typeof SUBSCRIPTION_PLANS];
 
