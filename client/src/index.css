@@ -447,7 +447,8 @@ html[data-season="halloween"] .halloween-decoration {
   html[data-season="halloween"] .halloween-decoration { width: 26px; height: 26px; right: 23%; top: 4%; }
 }
 
-.halloween-offer { border-radius: .8rem; border: 1px solid #ca955d66; box-shadow: 0 24px 65px #301e351a; }
+.halloween-offer { --promotion-surface: #0c403b; --promotion-accent: #e7cfa5; border-radius: .8rem; border: 1px solid #ca955d66; box-shadow: 0 24px 65px #301e351a; }
+html[data-season="halloween"] .halloween-offer { --promotion-surface: #2c2132; --promotion-accent: #efb67b; }
 @media (max-width: 639px) {
   .halloween-offer { margin-bottom: 4rem; }
   .halloween-offer h2 { font-size: 2.9rem; }
