@@ -1,6 +1,7 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { EXPEDITIONS_PARTNER_URL } from "@shared/booking";
+import MembershipPlans from "@/components/MembershipPlans";
 import {
   ArrowLeft,
   ArrowRight,
@@ -156,7 +157,7 @@ export default function BookItYourself() {
             <div>
               <p className="eyebrow">Your own space to plan</p>
               <h2 className="section-title mt-5">Keep the details. <span className="italic text-[#947047]">Enjoy the journey.</span></h2>
-              <p className="mt-6 max-w-2xl text-base leading-7 text-[#496366]">Save trips and private planning notes in your personal planner. Sign-in protects your saved information; it is not required for expedition booking.</p>
+              <p className="mt-6 max-w-2xl text-base leading-7 text-[#496366]">Keep trips and private planning notes in your personal planner. Sign-in protects your saved information; an active membership or trial enables saving and editing. Your existing records remain viewable after membership ends. Expedition booking does not require sign-in or membership.</p>
             </div>
             <div className="booking-planner-card rounded-[1.5rem] bg-[#0c403b] p-8 text-white sm:p-10">
               <Compass className="size-8 text-[#e7cfa5]" strokeWidth={1.2} />
@@ -165,11 +166,13 @@ export default function BookItYourself() {
               {isAuthenticated ? (
                 <a href="/member" className="button-accent mt-7 w-full">My saved trips <ArrowUpRight className="size-4" /></a>
               ) : (
-                <button type="button" onClick={startLogin} disabled={authLoading} className="button-accent mt-7 w-full"><LockKeyhole className="size-4" /> Sign in to save trips</button>
+                <button type="button" onClick={startLogin} disabled={authLoading} className="button-accent mt-7 w-full"><LockKeyhole className="size-4" /> Sign in to view saved trips</button>
               )}
             </div>
           </div>
         </section>
+
+        <MembershipPlans />
 
         <section className="section-pad bg-[#f8f3e8]">
           <div className="container">
@@ -231,7 +234,7 @@ export default function BookItYourself() {
           </div>
           <div className="flex flex-col gap-3 pt-7 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
             <div><p>© {new Date().getFullYear()} Vaca Travels & Getaways LLC.</p><p className="mt-1">IA Seller of Travel Registration No. 784922</p></div>
-            <div className="flex flex-wrap gap-4"><a href="/privacy-policy" className="hover:text-white">Privacy</a><a href="/subscription-policy" className="hover:text-white">Existing billing</a><a href="/cancellation-policy" className="hover:text-white">Cancellation</a><a href="/refund-policy" className="hover:text-white">Refunds</a></div>
+            <div className="flex flex-wrap gap-4"><a href="/privacy-policy" className="hover:text-white">Privacy</a><a href="/subscription-policy" className="hover:text-white">Subscriptions</a><a href="/cancellation-policy" className="hover:text-white">Cancellation</a><a href="/refund-policy" className="hover:text-white">Refunds</a></div>
           </div>
         </div>
       </footer>

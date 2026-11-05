@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import BlackFridayOffer from "@/components/BlackFridayOffer";
 import HalloweenOffer from "@/components/HalloweenOffer";
 import {
   Anchor,
@@ -406,6 +407,7 @@ export default function Home() {
 
         <section id="offers" className="section-pad bg-[#eee2cb]">
           <div className="container">
+            <BlackFridayOffer />
             <HalloweenOffer />
             <div className="grid items-end gap-8 lg:grid-cols-[1fr_0.72fr]">
               <div>

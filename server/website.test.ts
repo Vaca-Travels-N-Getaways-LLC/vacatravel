@@ -16,42 +16,132 @@ function jsxCopy(text: string) {
   return copy;
 }
 function partners(text: string) { return text.match(/https:\/\/[^"\s]+/g) ?? []; }
+function imageSources(text: string) { return [...text.matchAll(/src="([^"]+)"/g)].map(match => match[1]); }
 
-describe("original-site preservation and public booking", () => {
-  it("preserves every existing homepage visible text and external link", () => {
+// These tests only inspect local source and git history. They do not render a
+// checkout, load an external partner, authenticate, or execute a webhook.
+describe("original-site preservation and public booking with optional planner membership", () => {
+  it("preserves every existing homepage JSX text and external link; new offer copy stays inside its component", () => {
     const path = "client/src/pages/Home.tsx";
     expect(jsxCopy(read(path))).toEqual(jsxCopy(original(path)));
     expect(partners(read(path))).toEqual(partners(original(path)));
+    expect(imageSources(read(path))).toEqual(imageSources(original(path)));
+    expect(read(path)).toContain("<BlackFridayOffer");
+    expect(read(path)).toContain("<HalloweenOffer");
   });
-  it("does not alter database schema, persistence helpers, webhook or auth configuration", () => {
-    for (const path of ["drizzle/schema.ts", "server/db.ts", "server/stripeWebhook.ts", "server/_core/env.ts", "client/src/const.ts"]) {
-      expect(read(path)).toBe(original(path));
+
+  it("does not alter database schema, persistence helpers, or authentication configuration", () => {
+    for (const path of [
+      "drizzle/schema.ts", "server/db.ts", "server/_core/env.ts", "server/_core/trpc.ts",
+      "server/_core/context.ts", "server/_core/oauth.ts", "server/_core/sdk.ts",
+      "client/src/const.ts", "client/src/_core/hooks/useAuth.ts",
+    ]) {
+      expect(read(path), path).toBe(original(path));
     }
   });
-  it("keeps all original application routes", () => {
+
+  it("keeps all original application routes without replacing App", () => {
     expect(read("client/src/App.tsx")).toBe(original("client/src/App.tsx"));
   });
-  it("removes paid offers and checkout prompts from the expedition page", () => {
+
+  it("retains raw-body Stripe signature verification before webhook events or added trial-use persistence", () => {
+    const webhook = read("server/stripeWebhook.ts");
+    expect(webhook).toMatch(/app\.post\(\s*["']\/api\/stripe\/webhook["']\s*,\s*express\.raw\(\{\s*type:\s*["']application\/json["']\s*\}\)/);
+    expect(webhook).toMatch(/if\s*\(!ENV\.stripeWebhookSecret\)\s*\{\s*return\s+res\.status\(500\)/);
+    expect(webhook).toContain('req.headers["stripe-signature"]');
+    expect(webhook).toMatch(/const\s+signature\s*=\s*Array\.isArray\(signatureHeader\)\s*\?\s*signatureHeader\[0\]\s*:\s*signatureHeader/);
+    expect(webhook).toMatch(/if\s*\(!signature\)\s*return\s+res\.status\(400\)/);
+    expect(webhook).toMatch(/webhooks\.constructEvent\(\s*req\.body\s*,\s*signature\s*,\s*ENV\.stripeWebhookSecret\s*\)/);
+    expect(webhook).toContain('return res.status(400).json({ error: "Webhook verification failed" })');
+    const signatureCheck = webhook.indexOf("webhooks.constructEvent");
+    expect(signatureCheck).toBeGreaterThan(webhook.indexOf("express.raw"));
+    expect(signatureCheck).toBeLessThan(webhook.indexOf('event.type === "checkout.session.completed"'));
+    expect(signatureCheck).toBeLessThan(webhook.indexOf("await updateUserStripeIdentifiers"));
+    expect(signatureCheck).toBeLessThan(webhook.indexOf('planner_trial_used: "true"'));
+    expect(webhook).toMatch(/session\.metadata\?\.planner_membership\s*===\s*["']true["']\s*&&\s*session\.metadata\?\.intro_trial\s*===\s*["']true["']/);
+    expect(webhook).toMatch(/customers\.update\(stripeCustomerId\s*,\s*\{\s*metadata:\s*\{\s*planner_trial_used:\s*["']true["']/);
+    expect(webhook).toContain('event.type === "customer.subscription.deleted"');
+    expect(webhook).toContain("await clearSubscriptionByStripeId(subscription.id)");
+  });
+
+  it("restores the dedicated membership component without moving public expedition booking behind sign-in", () => {
     const page = read("client/src/pages/BookItYourself.tsx");
-    expect(page).not.toMatch(/createCheckout|confirmCheckout|subscription\.status|\$99|\$250|Sign in to subscribe|Subscribe securely|Choose a membership|id="membership"/);
+    expect(page).toMatch(/import\s+MembershipPlans\s+from\s+["']@\/components\/MembershipPlans["']/);
+    expect(page).toMatch(/<MembershipPlans\s*\/>/);
     expect(page).toContain('href={EXPEDITIONS_PARTNER_URL}');
     expect(page).toContain('target="_blank" rel="noopener noreferrer"');
-    expect(page).toContain('No subscription or sign-in is required');
-    expect(page).toContain('Sign in to save trips');
-    expect(page).toContain('/manus-storage/expedition-hero_a68201ff.jpg');
+    expect(page).toContain("No subscription or sign-in is required to browse and book. Travel purchases are paid directly to the partner.");
+    expect(page).toContain("Expedition booking does not require sign-in or membership.");
+    expect(page).toContain("Your existing records remain viewable after membership ends.");
+    expect(page).toContain("Sign in to view saved trips");
+    // Membership checkout is isolated in the new component, not coupled to the public booking link.
+    expect(page).not.toMatch(/createCheckout|confirmCheckout|subscription\.status/);
+    expect(read("shared/booking.ts")).toContain("https://www.expeditions.com?insider=g285k-vaca-travels--getaways-llc");
   });
+
+  it("retains original expedition page photos, branding, contact information, and non-membership content", () => {
+    const path = "client/src/pages/BookItYourself.tsx";
+    const page = read(path);
+    const baseline = original(path);
+    expect(imageSources(page)).toEqual(imageSources(baseline));
+    for (const text of [
+      "Vaca Travels & Getaways LLC", "617-528-0206", "+16175280206", "Vtng25@vacatravelgetawaysllc.com",
+      "National Geographic–Lindblad Expeditions", "Adventure is yours to", "book.",
+      "expedition cruises, compare itineraries, check dates and rates, and reserve directly through our partner booking experience.",
+      "Ask us first", "Your trip, your pace", "Three simple steps to", "go farther.",
+      "Find your destination", "Compare the journey", "Reserve with confidence", "Prefer a human touch?",
+      "You never have to plan alone.", "If expedition choices feel overwhelming, call, text, or email Vaca Travels & Getaways LLC.",
+      "Email for guidance", "Text our travel desk", "IA Seller of Travel Registration No. 784922",
+    ]) {
+      expect(baseline, `Original content: ${text}`).toContain(text);
+      expect(page, `Preserved content: ${text}`).toContain(text);
+    }
+    for (const policy of ["privacy-policy", "subscription-policy", "cancellation-policy", "refund-policy"]) {
+      expect(page).toContain(`href="/${policy}"`);
+    }
+  });
+
+  it("shows full 30-day trials and standard renewals with explicit consent and guarded checkout in the membership component", () => {
+    const membership = read("client/src/components/MembershipPlans.tsx");
+    expect(membership).toContain('id="membership"');
+    expect(membership).toContain("trpc.subscription.plans.useQuery");
+    expect(membership).toMatch(/trpc\.subscription\.status\.useQuery\(undefined,\s*\{\s*enabled:\s*isAuthenticated,\s*retry:\s*false\s*\}\)/);
+    expect(membership).toContain("trpc.subscription.createCheckout.useMutation");
+    expect(membership).toContain("trpc.subscription.confirmCheckout.useMutation");
+    expect(membership).toContain("trpc.subscription.createPortal.useMutation");
+    expect(membership).toMatch(/if\s*\(!isAuthenticated\)\s*\{\s*startLogin\(\);\s*return;/);
+    expect(membership).toMatch(/if\s*\(!acceptedTerms\)\s*\{/);
+    expect(membership).toMatch(/checkout\.mutate\(\{\s*priceId,\s*acceptedTerms:\s*true\s*\}/);
+    expect(membership).toContain('type="checkbox" checked={acceptedTerms}');
+    expect(membership).toMatch(/disabled=\{[^}]*unavailable[^}]*!acceptedTerms/);
+    expect(membership).toContain("$99/month or $250/year");
+    expect(membership).toContain("30-day free trial automatically renews");
+    expect(membership).toContain("unless I cancel before it ends");
+    expect(membership).toContain("If I have already used a trial, the standard charge begins at checkout");
+    expect(membership).toContain("One introductory trial per eligible account or billing email, across both plans");
+    expect(membership).toContain("The Black Friday 50% agency travel promotion does not reduce membership prices");
+    expect(membership).toContain("Expedition browsing and booking remain free");
+    expect(membership).toContain("Existing saved trips and notes stay private and remain viewable after membership ends");
+    expect(membership).toContain("Travel purchases are separate");
+    expect(membership).not.toMatch(/\$49\.50|\$125\b|half[- ]price membership/i);
+    for (const policy of ["subscription-policy", "cancellation-policy", "refund-policy"]) {
+      expect(membership).toContain(`href="/${policy}"`);
+    }
+  });
+
   it("uses exactly five focused meta keywords, within the strict 3–8 limit", () => {
     const match = read("client/index.html").match(/<meta name="keywords" content="([^"]+)"/);
     expect(match).not.toBeNull();
-    const keywords = match![1].split(',').map(word => word.trim());
+    const keywords = match![1].split(",").map(word => word.trim());
     expect(keywords).toHaveLength(5);
     expect(new Set(keywords).size).toBe(5);
     expect(keywords.every(Boolean)).toBe(true);
   });
+
   it("supplies nonempty alt text for homepage logo and each travel card", () => {
     const home = read("client/src/pages/Home.tsx");
     expect(home).not.toContain('alt=""');
-    expect(home).toContain('alt={escape.alt}');
+    expect(home).toContain("alt={escape.alt}");
     expect((home.match(/    alt: "/g) ?? [])).toHaveLength(3);
   });
 });

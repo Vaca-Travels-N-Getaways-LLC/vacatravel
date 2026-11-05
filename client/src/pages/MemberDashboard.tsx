@@ -58,6 +58,8 @@ function toTripInput(form: TripForm) {
 export default function MemberDashboard() {
   const utils = trpc.useUtils();
   const overview = trpc.planner.overview.useQuery(undefined, { retry: false });
+  const membership = trpc.subscription.status.useQuery(undefined, { retry: false });
+  const canEdit = membership.data?.hasAccess === true;
   const [tripModalOpen, setTripModalOpen] = useState(false);
   const [editingTripId, setEditingTripId] = useState<number | null>(null);
   const [tripForm, setTripForm] = useState<TripForm>(emptyTrip);
@@ -102,6 +104,7 @@ export default function MemberDashboard() {
 
   const submitTrip = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (!canEdit) { toast.error("An active membership or trial is required to save or edit."); return; }
     if (!tripForm.title.trim() || !tripForm.destination.trim()) {
       toast.error("Trip name and destination are required");
       return;
@@ -120,7 +123,7 @@ export default function MemberDashboard() {
   };
 
   const submitNote = async () => {
-    if (!noteDraft.trim()) return;
+    if (!canEdit || !noteDraft.trim()) return;
     await createNote.mutateAsync({ content: noteDraft });
     setNoteDraft("");
   };
@@ -160,8 +163,13 @@ export default function MemberDashboard() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <a href={EXPEDITIONS_PARTNER_URL} target="_blank" rel="noopener noreferrer" className="button-outline"><ShipWheel className="size-4" /> Browse expeditions</a>
-            <button type="button" onClick={openNewTrip} className="button-primary"><Plus className="size-4" /> Add a trip</button>
+            <button type="button" onClick={openNewTrip} disabled={!canEdit} className="button-primary"><Plus className="size-4" /> Add a trip</button>
           </div>
+        </div>
+
+        <div className="mt-8 rounded-xl border border-[#947047]/25 bg-[#eee2cb] p-5 text-sm leading-6 text-[#0c403b]" role="status">
+          {membership.isLoading ? "Checking membership…" : canEdit ? membership.data?.status === "trialing" ? "Your 30-day trial is active. Saving and editing are available." : "Your planner membership is active." : "Your existing trips and notes remain private and available to view or delete. Start a membership or eligible 30-day trial to save and edit."}
+          <a href="/book-it-yourself#membership" className="ml-2 font-semibold underline">{canEdit ? "Manage membership & billing" : "View planner plans"}</a>
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -184,11 +192,11 @@ export default function MemberDashboard() {
           <section>
             <div className="flex items-center justify-between gap-4">
               <div><p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#947047]">Saved journeys</p><h2 className="mt-2 font-display text-4xl font-semibold text-[#0c403b]">Trip board</h2></div>
-              <button type="button" onClick={openNewTrip} className="grid size-11 place-items-center rounded-full bg-[#0c403b] text-white sm:hidden" aria-label="Add a trip"><Plus className="size-5" /></button>
+              <button type="button" onClick={openNewTrip} disabled={!canEdit} className="grid size-11 place-items-center rounded-full bg-[#0c403b] text-white sm:hidden" aria-label="Add a trip"><Plus className="size-5" /></button>
             </div>
 
             {trips.length === 0 ? (
-              <button type="button" onClick={openNewTrip} className="mt-6 flex min-h-[280px] w-full flex-col items-center justify-center rounded-[1.35rem] border border-dashed border-[#0c403b]/20 bg-white/45 p-8 text-center transition hover:bg-white/70">
+              <button type="button" onClick={openNewTrip} disabled={!canEdit} className="mt-6 flex min-h-[280px] w-full flex-col items-center justify-center rounded-[1.35rem] border border-dashed border-[#0c403b]/20 bg-white/45 p-8 text-center transition hover:bg-white/70">
                 <span className="grid size-14 place-items-center rounded-full bg-[#e7cfa5] text-[#0c403b]"><Plus className="size-6" /></span>
                 <span className="mt-6 font-display text-3xl font-semibold text-[#0c403b]">Save your first trip</span>
                 <span className="mt-3 max-w-sm text-sm leading-6 text-[#6b7d7e]">Start with a destination, a dream, or a journey you have already booked.</span>
@@ -200,7 +208,7 @@ export default function MemberDashboard() {
                     <div className="flex items-start justify-between gap-4">
                       <span className={`rounded-full px-3 py-1.5 text-[0.62rem] font-extrabold uppercase tracking-[0.14em] ${statusStyles[trip.status]}`}>{trip.status}</span>
                       <div className="flex gap-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
-                        <button type="button" onClick={() => openEditTrip(trip)} className="grid size-8 place-items-center rounded-full text-[#708183] hover:bg-[#f2eadb] hover:text-[#0c403b]" aria-label={`Edit ${trip.title}`}><Edit3 className="size-4" /></button>
+                        <button type="button" onClick={() => openEditTrip(trip)} disabled={!canEdit} className="grid size-8 place-items-center rounded-full text-[#708183] hover:bg-[#f2eadb] hover:text-[#0c403b]" aria-label={`Edit ${trip.title}`}><Edit3 className="size-4" /></button>
                         <button type="button" onClick={() => window.confirm(`Remove ${trip.title}?`) && deleteTrip.mutate({ id: trip.id })} className="grid size-8 place-items-center rounded-full text-[#708183] hover:bg-red-50 hover:text-red-700" aria-label={`Delete ${trip.title}`}><Trash2 className="size-4" /></button>
                       </div>
                     </div>
@@ -216,8 +224,8 @@ export default function MemberDashboard() {
 
           <section className="rounded-[1.45rem] bg-[#0c403b] p-6 text-white shadow-[0_24px_70px_rgba(18,61,64,0.16)] sm:p-8">
             <div className="flex items-center justify-between"><div><p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7cfa5]">Private notes</p><h2 className="mt-2 font-display text-4xl font-semibold">Planning pad</h2></div><FileText className="size-6 text-[#8ed5de]" /></div>
-            <textarea value={noteDraft} onChange={event => setNoteDraft(event.target.value)} placeholder="Capture an idea, question, packing reminder, or must-do…" rows={5} className="mt-7 w-full resize-none rounded-xl border border-white/12 bg-white/[0.07] p-4 text-sm leading-6 text-white outline-none placeholder:text-white/35 focus:border-[#e7cfa5]/70" maxLength={10_000} />
-            <button type="button" onClick={() => void submitNote()} disabled={!noteDraft.trim() || createNote.isPending} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#e7cfa5] px-5 text-sm font-extrabold text-[#0c403b] transition hover:bg-white disabled:opacity-45">
+            <textarea disabled={!canEdit} value={noteDraft} onChange={event => setNoteDraft(event.target.value)} placeholder="Capture an idea, question, packing reminder, or must-do…" rows={5} className="mt-7 w-full resize-none rounded-xl border border-white/12 bg-white/[0.07] p-4 text-sm leading-6 text-white outline-none placeholder:text-white/35 focus:border-[#e7cfa5]/70" maxLength={10_000} />
+            <button type="button" onClick={() => void submitNote()} disabled={!canEdit || !noteDraft.trim() || createNote.isPending} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#e7cfa5] px-5 text-sm font-extrabold text-[#0c403b] transition hover:bg-white disabled:opacity-45">
               {createNote.isPending ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />} Add note
             </button>
 
@@ -230,7 +238,7 @@ export default function MemberDashboard() {
                     <>
                       <textarea value={editingNoteContent} onChange={event => setEditingNoteContent(event.target.value)} rows={4} className="w-full resize-none rounded-lg border border-white/15 bg-black/10 p-3 text-sm leading-6 text-white outline-none focus:border-[#e7cfa5]/70" />
                       <div className="mt-3 flex gap-2">
-                        <button type="button" onClick={async () => { await updateNote.mutateAsync({ id: note.id, content: editingNoteContent }); setEditingNoteId(null); }} disabled={!editingNoteContent.trim() || updateNote.isPending} className="inline-flex min-h-9 flex-1 items-center justify-center gap-2 rounded-full bg-[#e7cfa5] px-3 text-xs font-extrabold text-[#0c403b]"><Save className="size-3.5" /> Save</button>
+                        <button type="button" onClick={async () => { await updateNote.mutateAsync({ id: note.id, content: editingNoteContent }); setEditingNoteId(null); }} disabled={!canEdit || !editingNoteContent.trim() || updateNote.isPending} className="inline-flex min-h-9 flex-1 items-center justify-center gap-2 rounded-full bg-[#e7cfa5] px-3 text-xs font-extrabold text-[#0c403b]"><Save className="size-3.5" /> Save</button>
                         <button type="button" onClick={() => setEditingNoteId(null)} className="grid size-9 place-items-center rounded-full border border-white/15" aria-label="Cancel edit"><X className="size-4" /></button>
                       </div>
                     </>
@@ -240,7 +248,7 @@ export default function MemberDashboard() {
                       <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3">
                         <span className="text-[0.62rem] text-white/35">{new Date(note.updatedAt).toLocaleDateString()}</span>
                         <div className="flex gap-1">
-                          <button type="button" onClick={() => { setEditingNoteId(note.id); setEditingNoteContent(note.content); }} className="grid size-8 place-items-center rounded-full text-white/50 hover:bg-white/10 hover:text-white" aria-label="Edit note"><Edit3 className="size-3.5" /></button>
+                          <button type="button" onClick={() => { setEditingNoteId(note.id); setEditingNoteContent(note.content); }} disabled={!canEdit} className="grid size-8 place-items-center rounded-full text-white/50 hover:bg-white/10 hover:text-white" aria-label="Edit note"><Edit3 className="size-3.5" /></button>
                           <button type="button" onClick={() => window.confirm("Remove this note?") && deleteNote.mutate({ id: note.id })} className="grid size-8 place-items-center rounded-full text-white/50 hover:bg-red-500/15 hover:text-red-200" aria-label="Delete note"><Trash2 className="size-3.5" /></button>
                         </div>
                       </div>
@@ -268,7 +276,7 @@ export default function MemberDashboard() {
               <label className="sm:col-span-2"><span className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#496366]">Status</span><select value={tripForm.status} onChange={event => setTripForm({ ...tripForm, status: event.target.value as TripForm["status"] })} className="mt-2 w-full rounded-xl border border-[#0c403b]/14 bg-white px-4 py-3 text-sm outline-none focus:border-[#947047]"><option value="dreaming">Dreaming</option><option value="researching">Researching</option><option value="booked">Booked</option><option value="completed">Completed</option></select></label>
               <label className="sm:col-span-2"><span className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#496366]">Trip notes</span><textarea value={tripForm.notes} onChange={event => setTripForm({ ...tripForm, notes: event.target.value })} placeholder="Cabin ideas, celebrations, accessibility needs, places to visit…" rows={5} className="mt-2 w-full resize-none rounded-xl border border-[#0c403b]/14 bg-white px-4 py-3 text-sm leading-6 outline-none focus:border-[#947047]" maxLength={5_000} /></label>
             </div>
-            <button type="submit" disabled={isSavingTrip} className="button-primary mt-7 w-full">{isSavingTrip ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />} {editingTripId ? "Save changes" : "Save trip"}</button>
+            <button type="submit" disabled={!canEdit || isSavingTrip} className="button-primary mt-7 w-full">{isSavingTrip ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />} {editingTripId ? "Save changes" : "Save trip"}</button>
           </form>
         </div>
       )}

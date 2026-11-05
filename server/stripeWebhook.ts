@@ -51,6 +51,11 @@ export function registerStripeWebhook(app: Express) {
                 stripeCustomerId,
                 stripeSubscriptionId,
               });
+              if (session.metadata?.planner_membership === "true" && session.metadata?.intro_trial === "true") {
+                await stripeClient().customers.update(stripeCustomerId, {
+                  metadata: { planner_trial_used: "true" },
+                });
+              }
             }
           }
         }

@@ -6,7 +6,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
 const EMAIL = "Vtng25@vacatravelgetawaysllc.com";
-const LAST_UPDATED = "October 30, 2026";
+const LAST_UPDATED = "November 5, 2026";
 
 const routeSection: Record<string, string> = {
   "/privacy-policy": "privacy",
@@ -40,14 +40,14 @@ export default function Policies() {
               <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#e7cfa5]">Clear terms, confident planning</p>
               <h1 className="mt-6 max-w-4xl font-display text-[clamp(4rem,8vw,7.5rem)] font-medium leading-[0.86] tracking-[-0.055em]">Policies made to be <span className="italic text-[#e7cfa5]">understood.</span></h1>
             </div>
-            <p className="max-w-xl text-sm leading-7 text-white/65 lg:justify-self-end">These policies explain how planner data is handled, how Book It Yourself access works, and how existing billing, cancellations, and refunds are handled.</p>
+            <p className="max-w-xl text-sm leading-7 text-white/65 lg:justify-self-end">These policies explain how planner data is handled, how public Book It Yourself access and optional Planner memberships work, and how trials, billing, cancellations, and refunds are handled.</p>
           </div>
         </section>
 
         <div className="border-b border-[#0c403b]/10 bg-[#e7cfa5]">
           <nav className="container flex gap-6 overflow-x-auto py-4 text-[0.68rem] font-extrabold uppercase tracking-[0.17em] text-[#0c403b]" aria-label="Policy sections">
             <a href="#privacy" className="whitespace-nowrap">Privacy</a>
-            <a href="#subscription" className="whitespace-nowrap">Access & existing billing</a>
+            <a href="#subscription" className="whitespace-nowrap">Memberships & billing</a>
             <a href="#cancellation" className="whitespace-nowrap">Cancellation</a>
             <a href="#refunds" className="whitespace-nowrap">Refunds</a>
           </nav>
@@ -60,7 +60,10 @@ export default function Policies() {
               <dl className="mt-5 space-y-5 text-sm">
                 <div><dt className="font-bold text-[#0c403b]">Last updated</dt><dd className="mt-1 text-[#6b7d7e]">{LAST_UPDATED}</dd></div>
                 <div><dt className="font-bold text-[#0c403b]">Book It Yourself</dt><dd className="mt-1 text-[#6b7d7e]">No subscription required</dd></div>
-                <div><dt className="font-bold text-[#0c403b]">Saved trips & notes</dt><dd className="mt-1 text-[#6b7d7e]">Sign-in required for privacy</dd></div>
+                <div><dt className="font-bold text-[#0c403b]">Saved trips & notes</dt><dd className="mt-1 text-[#6b7d7e]">Private to signed-in owners; view or delete existing records without membership</dd></div>
+                <div><dt className="font-bold text-[#0c403b]">Saving & editing</dt><dd className="mt-1 text-[#6b7d7e]">Active or trialing Planner membership required</dd></div>
+                <div><dt className="font-bold text-[#0c403b]">Optional Planner memberships</dt><dd className="mt-1 text-[#6b7d7e]">Monthly $99/month · Annual $250/year</dd></div>
+                <div><dt className="font-bold text-[#0c403b]">Free trial</dt><dd className="mt-1 text-[#6b7d7e]">30 days on either plan for first-time eligible accounts; full-rate automatic renewal unless canceled before the trial ends</dd></div>
                 <div><dt className="font-bold text-[#0c403b]">Billing provider</dt><dd className="mt-1 text-[#6b7d7e]">Stripe</dd></div>
               </dl>
               <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Policy question")}`} className="button-primary mt-7 w-full"><Mail className="size-4" /> Ask a question</a>
@@ -74,40 +77,44 @@ export default function Policies() {
               <p><strong>Account information</strong> may include your name, email address, login identifier, sign-in method, and account timestamps. Account authentication is provided through Manus OAuth. <strong>Planner information</strong> includes destinations, travel dates, trip status, notes, and other content you choose to save. <strong>Subscription information</strong> is limited in our database to Stripe customer and subscription identifiers. Stripe processes payment details; Vaca Travels does not store full card numbers or card security codes.</p>
               <p><strong>Usage and device information</strong> may include browser type, device information, pages viewed, referral details, and interactions with the website. The site uses Meta Pixel and platform analytics to understand site activity and measure marketing performance. These technologies may use cookies or similar identifiers.</p>
               <h3>How information is used</h3>
-              <p>Information is used to authenticate users, provide saved-trip and note features, support public booking access and existing billing inquiries, respond to inquiries, maintain security, troubleshoot service issues, improve the website, and measure marketing effectiveness.</p>
+              <p>Information is used to authenticate users, provide saved-trip and note features, support public booking access, process optional Planner membership checkout, trials, recurring billing, and billing inquiries, respond to inquiries, maintain security, troubleshoot service issues, improve the website, and measure marketing effectiveness.</p>
               <h3>When information is shared</h3>
-              <p>Information may be shared with service providers that support authentication, hosting, databases, analytics, communications, and payments. Stripe receives billing information when an existing customer manages billing. Travel partners receive information only when you choose to visit or transact through their services. Information may also be disclosed when required by law, to protect rights or safety, or in connection with a business transfer.</p>
+              <p>Information may be shared with service providers that support authentication, hosting, databases, analytics, communications, and payments. Stripe receives account and billing information needed when you choose membership checkout or manage billing, including payment details you enter directly with Stripe. Saved trips and planning notes remain private signed-in account data and are not made public by subscribing or canceling. Travel partners receive information only when you choose to visit or transact through their services. Information may also be disclosed when required by law, to protect rights or safety, or in connection with a business transfer.</p>
               <h3>Retention, security, and choices</h3>
               <p>Account and planner information is retained while your account is active and as reasonably needed for operations, legal obligations, dispute resolution, and security. Reasonable administrative and technical safeguards are used, but no internet service can guarantee absolute security. You may request access, correction, or deletion of personal information by emailing us. You may also manage browser cookie settings; disabling cookies can affect sign-in or site features.</p>
               <h3>Children and policy changes</h3>
               <p>The service is not directed to children under 13, and we do not knowingly collect personal information from children under 13. We may update this policy as services or legal requirements change. The updated date at the top of this page identifies the current version.</p>
             </PolicySection>
 
-            <PolicySection id="subscription" icon={CreditCard} eyebrow="Access & existing billing" title="Book freely. Keep your plans private.">
-              <p>Book It Yourself expedition booking is available without a subscription or sign-in. Sign-in is still required for saved trips and private planning notes. New Book It Yourself paid subscriptions are no longer offered.</p>
+            <PolicySection id="subscription" icon={CreditCard} eyebrow="Memberships & billing" title="Book freely. Keep your plans private.">
+              <p>Book It Yourself expedition booking is available without a subscription or sign-in. Sign-in is required for private saved trips and planning notes. Planner memberships are an optional paid service that supports saving new trips and notes and editing planner records while your membership is active or trialing. Without a membership, signed-in owners can still view their existing saved trips and notes and delete their own records. No membership is required for public expedition booking.</p>
+              <h3>Plans and standard pricing</h3>
+              <p><strong>Planner Monthly is $99/month</strong>, billed monthly. <strong>Planner Annual is $250/year</strong>, billed annually. These are the full standard recurring rates, plus any applicable taxes. No 50% subscription discount applies. Any Black Friday travel promotion is separate from Planner memberships and does not reduce subscription rates.</p>
+              <h3>30-day free trial and automatic renewal</h3>
+              <p>Both plans include a <strong>30-day free trial for first-time eligible accounts</strong>. The trial end date and selected recurring plan are shown at checkout. Unless you cancel before the trial ends, Stripe automatically charges the full standard rate of $99 for Planner Monthly or $250 for Planner Annual, plus applicable taxes, at the end of the trial. The subscription then automatically renews at that full rate each month or year, respectively, unless canceled before the next renewal. A free trial is not a discounted paid subscription period.</p>
               <h3>Existing subscriptions</h3>
-              <p>This website update does not cancel, refund, or change any existing Stripe subscription. Existing customers should review their original billing terms and manage any ongoing subscription through Stripe or contact us for assistance. Removing the website paywall is not a billing cancellation.</p>
+              <p>This website update does not automatically cancel, refund, or alter any existing Stripe subscription, or apply a 30-days-free billing adjustment. Existing customers should review their current billing terms and manage any ongoing subscription through the existing Stripe billing portal. Contact us if you need help with your subscription or a 30-days-free billing adjustment; this page does not confirm that an adjustment has been applied. Public website access is not a billing cancellation.</p>
               <h3>Authorization and payment</h3>
-              <p>By subscribing, you authorize Stripe to charge the payment method on file for the selected recurring amount, applicable taxes, and any approved plan change. You are responsible for keeping billing information current. Existing billing obligations do not determine access to expedition booking or your signed-in saved-trip and note features.</p>
+              <p>By completing membership checkout, including a free-trial signup, you authorize Stripe to charge the payment method on file at the end of the trial unless you cancel before it ends, and on subsequent renewals for the selected full standard recurring amount ($99/month or $250/year), applicable taxes, and any approved plan change. You are responsible for keeping billing information current. An active or trialing membership is required for saving and editing trips and notes, but membership status and billing obligations do not prevent public expedition booking or signed-in owners from viewing or deleting their existing records.</p>
               <h3>Access and acceptable use</h3>
               <p>Private planner access is personal to the signed-in account and may not be resold, transferred, shared outside your household, or used for unlawful activity. Vaca Travels may restrict access to protect the service, investigate misuse, or comply with legal obligations.</p>
               <h3>Service changes</h3>
-              <p>Website features may change. Existing billing agreements are not changed by the removal of the Book It Yourself paywall. Material changes affecting an existing renewal will be communicated before they take effect when required. Continued use after a disclosed change takes effect constitutes acceptance of the revised terms.</p>
+              <p>Website features may change. Existing billing agreements are not automatically changed by this website update or by public Book It Yourself access. Material changes affecting an existing renewal will be communicated before they take effect when required. Continued use after a disclosed change takes effect constitutes acceptance of the revised terms.</p>
               <ExistingBilling />
             </PolicySection>
 
             <PolicySection id="cancellation" icon={RefreshCcw} eyebrow="Cancellation policy" title="Cancel without losing the current term">
-              <p>You may cancel the planner membership through the Stripe-hosted billing portal available after signing in. Cancellation normally takes effect at the end of the current paid billing period. No subscription is required for expedition booking or signed-in saved trips and notes. Existing billing cancellations are separate from website access.</p>
+              <p>You may cancel the Planner membership through the Stripe-hosted billing portal available after signing in. Cancel before the end of the 30-day free trial to avoid the first paid subscription charge. For a paid membership, cancellation normally takes effect at the end of the current paid billing period. Saving and editing access ends when your trial or paid membership access ends, as confirmed in Stripe. Public expedition booking remains available, and signed-in owners can still view or delete their existing saved trips and notes without a membership.</p>
               <h3>How to cancel</h3>
-              <p>Use <strong>Manage existing billing</strong> below after signing in, and follow the cancellation instructions in Stripe. A cancellation is complete when Stripe displays or sends confirmation. If you cannot access the portal, email us before the renewal date so we can help locate the subscription.</p>
+              <p>Use <strong>Manage existing billing</strong> in the membership section above after signing in, and follow the cancellation instructions in Stripe. A cancellation is complete when Stripe displays or sends confirmation. If you cannot access the portal, email us before the trial ends or the renewal date so we can help locate the subscription.</p>
               <h3>Renewal timing</h3>
-              <p>Cancel before the next renewal charge is processed. Cancellation does not reverse a charge that has already completed. Deleting saved trips, signing out, or stopping use of the planner does not cancel billing.</p>
+              <p>During a free trial, cancel before the trial end date shown at checkout or in Stripe to avoid automatic conversion to the full standard paid rate. After the trial, cancel before the next renewal charge is processed. Cancellation does not reverse a charge that has already completed. Deleting saved trips, signing out, or stopping use of the planner does not cancel billing.</p>
               <h3>Data after cancellation</h3>
-              <p>Ending an existing paid term does not remove public booking access or your signed-in saved trips and notes. Account and planner records may be retained for a reasonable period for restoration, security, legal obligations, and dispute handling. You may separately request deletion by email.</p>
+              <p>Canceling a trial or paid membership does not delete your saved trips or notes, make them public, or remove public booking access. Existing records remain readable to their signed-in owners, who may delete their own trips and notes regardless of billing status. Only saving and editing access ends when trial or paid membership access ends. Account and planner records are handled under the privacy policy above. You may separately request deletion of personal information by email.</p>
             </PolicySection>
 
             <PolicySection id="refunds" icon={LockKeyhole} eyebrow="Refund policy" title="Digital membership charges are generally final">
-              <p>Planner subscription charges are generally non-refundable once processed because access to digital membership features begins immediately. Canceling stops future renewals but does not create a prorated refund for unused time in the current billing period.</p>
+              <p>No subscription fee is charged during an eligible 30-day free trial. Cancel before the trial ends to avoid the first paid charge. After the trial, Planner subscription charges at the full standard rate are generally non-refundable once processed because access to paid digital membership features begins with the paid term. Canceling stops future renewals but does not create a prorated refund for unused time in the current billing period.</p>
               <h3>Billing errors and legal rights</h3>
               <p>If you believe a charge is duplicated, unauthorized, or caused by a technical billing error, contact us within seven days of the charge. Include the account email, charge date, and a description of the issue. Requests are reviewed individually. Approved refunds are returned to the original payment method. Nothing in this policy limits refund rights that cannot legally be waived.</p>
               <h3>Travel purchases are separate</h3>

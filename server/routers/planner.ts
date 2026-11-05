@@ -12,6 +12,7 @@ import {
   updateSavedTrip,
 } from "../db";
 import { protectedProcedure, router } from "../_core/trpc";
+import { requireMembership } from "../membership";
 
 const dateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD").nullable().optional();
 export const tripInputSchema = z.object({
@@ -25,7 +26,7 @@ export const tripInputSchema = z.object({
 export const noteInputSchema = z.object({ content: z.string().trim().min(1).max(10_000) });
 
 // Sign-in and account ownership still protect all private member records.
-// Billing state is no longer an access requirement.
+// Existing records remain readable/deletable; saving and editing use active/trialing membership.
 async function requirePlannerAccount(openId: string) {
   const user = await getUserByOpenId(openId);
   if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User account not found" });
@@ -40,6 +41,7 @@ export const plannerRouter = router({
   }),
   createTrip: protectedProcedure.input(tripInputSchema).mutation(async ({ ctx, input }) => {
     const user = await requirePlannerAccount(ctx.user.openId);
+      await requireMembership(user);
     await createSavedTrip({
       userId: user.id,
       title: input.title,
@@ -55,6 +57,7 @@ export const plannerRouter = router({
     .input(tripInputSchema.extend({ id: z.number().int().positive() }))
     .mutation(async ({ ctx, input }) => {
       const user = await requirePlannerAccount(ctx.user.openId);
+      await requireMembership(user);
       const { id, ...values } = input;
       await updateSavedTrip(user.id, id, {
         ...values,
@@ -73,6 +76,7 @@ export const plannerRouter = router({
     }),
   createNote: protectedProcedure.input(noteInputSchema).mutation(async ({ ctx, input }) => {
     const user = await requirePlannerAccount(ctx.user.openId);
+      await requireMembership(user);
     await createPlanningNote({ userId: user.id, content: input.content });
     return { success: true } as const;
   }),
@@ -80,6 +84,7 @@ export const plannerRouter = router({
     .input(noteInputSchema.extend({ id: z.number().int().positive() }))
     .mutation(async ({ ctx, input }) => {
       const user = await requirePlannerAccount(ctx.user.openId);
+      await requireMembership(user);
       await updatePlanningNote(user.id, input.id, input.content);
       return { success: true } as const;
     }),
