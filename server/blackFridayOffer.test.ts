@@ -108,7 +108,7 @@ describe("separate Black Friday agency promotion", () => {
     expect(html).toContain("sms:+16175280206");
     expect(html).toContain('href="tel:+16175280206"');
     expect(html).toContain("mailto:Vtng25@vacatravelgetawaysllc.com");
-    expect(html).toContain('href="https://vacatravel.xyz"');
+    expect(html).not.toContain("https://vacatravel.xyz");
     expect(html).toContain("Inquire about Black Friday");
     expect(html).not.toMatch(/checkout\.stripe\.com|createCheckout|\/book-it-yourself/);
     expect(html).toContain(encodeURIComponent(blackFridayInquiry()));

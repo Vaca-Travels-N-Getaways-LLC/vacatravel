@@ -92,7 +92,6 @@ export default function BlackFridayOffer() {
         >
           <Mail className="mt-1 size-4 shrink-0" aria-hidden="true" /><span className="break-all">{EMAIL}</span>
         </a>
-        <a href="https://vacatravel.xyz" className="mt-2 inline-block text-xs leading-6 text-white/75 underline underline-offset-4 hover:text-[#e7cfa5]">https://vacatravel.xyz</a>
       </div>
     </section>
   );
