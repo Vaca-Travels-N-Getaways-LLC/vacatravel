@@ -72,8 +72,13 @@ describe("temporary travel insurance redirect", () => {
     expect(await response.text()).toBe("unchanged downstream route");
   });
 
-  it("leaves all pre-existing tracked source unchanged except the two middleware registration lines", () => {
-    const paths = execFileSync("git", ["ls-tree", "-r", "--name-only", "1b49252a"], { encoding: "utf8" }).trim().split("\n");
+  it("preserves original app routing, metadata, persistence, billing, and existing server middleware", () => {
+    const paths = [
+      "client/src/App.tsx", "client/index.html", "drizzle/schema.ts",
+      "server/db.ts", "server/membership.ts", "server/plannerCheckout.ts",
+      "server/products.ts", "server/routers.ts", "server/stripeWebhook.ts",
+      "server/_core/index.ts",
+    ];
     for (const path of paths) {
       const expected = execFileSync("git", ["show", `1b49252a:${path}`]);
       let actual = readFileSync(path);

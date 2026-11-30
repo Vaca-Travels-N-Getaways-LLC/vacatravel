@@ -92,7 +92,8 @@ describe("separate Black Friday agency promotion", () => {
     expect(html).toContain("Inquire with Vaca Travels &amp; Getaways LLC for pricing, availability, and full promotion and booking terms before booking.");
     expect(html).toContain("This is an agency promotion, not a universal supplier discount.");
     expect(html).toContain("Supplier bookings do not automatically receive this agency discount.");
-    expect(html).toContain("Separate from our four-destination limited-time offer.");
+    expect(html).not.toContain("Separate from our four-destination limited-time offer.");
+    expect(html).not.toContain("Cruise image is illustrative.");
     expect(html).not.toMatch(/3rd|4th|third|fourth|complimentary|guests?\s+free|giveaway|\$\d/i);
   });
 
