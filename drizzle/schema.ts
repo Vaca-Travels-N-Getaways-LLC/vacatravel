@@ -62,3 +62,5 @@ export type SavedTrip = typeof savedTrips.$inferSelect;
 export type InsertSavedTrip = typeof savedTrips.$inferInsert;
 export type PlanningNote = typeof planningNotes.$inferSelect;
 export type InsertPlanningNote = typeof planningNotes.$inferInsert;
+
+export { newsletterSignups } from "./newsletterSchema";

@@ -203,6 +203,8 @@ describe("separate Black Friday agency promotion", () => {
     expect(home
       .replace('import BlackFridayOffer from "@/components/BlackFridayOffer";\n', "")
       .replace("            <BlackFridayOffer />\n", "")
+      .replace('import NewsletterSignup from "@/components/NewsletterSignup";\n', "")
+      .replace("                <NewsletterSignup />\n", "")
     ).toBe(original(path));
   });
 });

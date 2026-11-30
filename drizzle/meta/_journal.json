@@ -15,6 +15,13 @@
       "when": 1788620400640,
       "tag": "0001_eminent_yellowjacket",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1796077308393,
+      "tag": "0002_sticky_dragon_lord",
+      "breakpoints": true
     }
   ]
 }

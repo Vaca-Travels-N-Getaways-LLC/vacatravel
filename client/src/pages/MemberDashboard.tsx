@@ -1,5 +1,6 @@
 import { trpc } from "@/lib/trpc";
 import { EXPEDITIONS_PARTNER_URL } from "@shared/booking";
+import NewsletterAdmin from "@/components/NewsletterAdmin";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -155,6 +156,7 @@ export default function MemberDashboard() {
   return (
     <div className="px-4 py-8 sm:px-7 sm:py-10 lg:px-10">
       <div className="mx-auto max-w-[1320px]">
+        <NewsletterAdmin />
         <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="eyebrow">My travel planner</p>

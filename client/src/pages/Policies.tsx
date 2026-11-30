@@ -6,7 +6,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
 const EMAIL = "Vtng25@vacatravelgetawaysllc.com";
-const LAST_UPDATED = "November 5, 2026";
+const LAST_UPDATED = "November 30, 2026";
 
 const routeSection: Record<string, string> = {
   "/privacy-policy": "privacy",
@@ -76,6 +76,9 @@ export default function Policies() {
               <h3>Information we collect</h3>
               <p><strong>Account information</strong> may include your name, email address, login identifier, sign-in method, and account timestamps. Account authentication is provided through Manus OAuth. <strong>Planner information</strong> includes destinations, travel dates, trip status, notes, and other content you choose to save. <strong>Subscription information</strong> is limited in our database to Stripe customer and subscription identifiers. Stripe processes payment details; Vaca Travels does not store full card numbers or card security codes.</p>
               <p><strong>Usage and device information</strong> may include browser type, device information, pages viewed, referral details, and interactions with the website. The site uses Meta Pixel and platform analytics to understand site activity and measure marketing performance. These technologies may use cookies or similar identifiers.</p>
+              <h3>Newsletter sign-ups</h3>
+              <p>If you choose to join our newsletter, we save your email address, the time of consent, the consent wording and version, and the sign-up source privately in this website’s database. Only authorized website administrators can view or export these records. Newsletter sign-up is optional, does not require an account or paid membership, and does not start a Planner subscription. This sign-up feature saves your details; it does not automatically send a welcome email or connect an external email marketing service.</p>
+              <p>Newsletter details are used for travel inspiration and newsletter updates you agree to receive. You may withdraw consent or request deletion at any time by emailing <a href={`mailto:${EMAIL}?subject=Newsletter%20unsubscribe`} className="font-semibold underline">{EMAIL}</a> with “Newsletter unsubscribe” in the subject. We retain newsletter details while you remain opted in and as reasonably needed to handle your request. The pop-up uses browser storage to remember dismissal or successful sign-up so it does not repeatedly interrupt you; your email address is not stored in those browser preference flags. You can reopen the form from the homepage footer.</p>
               <h3>How information is used</h3>
               <p>Information is used to authenticate users, provide saved-trip and note features, support public booking access, process optional Planner membership checkout, trials, recurring billing, and billing inquiries, respond to inquiries, maintain security, troubleshoot service issues, improve the website, and measure marketing effectiveness.</p>
               <h3>When information is shared</h3>

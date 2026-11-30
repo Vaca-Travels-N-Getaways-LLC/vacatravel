@@ -5,6 +5,7 @@ import { publicProcedure, router } from "./_core/trpc";
 import { EXPEDITIONS_PARTNER_URL } from "./products";
 import { plannerRouter } from "./routers/planner";
 import { subscriptionRouter } from "./routers/subscription";
+import { newsletterRouter } from "./routers/newsletter";
 
 export const appRouter = router({
   system: systemRouter,
@@ -19,6 +20,7 @@ export const appRouter = router({
   planner: plannerRouter,
   booking: router({ partner: publicProcedure.query(() => ({ url: EXPEDITIONS_PARTNER_URL })) }),
   subscription: subscriptionRouter,
+  newsletter: newsletterRouter,
 });
 
 export type AppRouter = typeof appRouter;

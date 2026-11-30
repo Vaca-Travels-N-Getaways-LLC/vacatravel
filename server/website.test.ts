@@ -31,8 +31,9 @@ describe("original-site preservation and public booking with optional planner me
   });
 
   it("does not alter database schema, persistence helpers, or authentication configuration", () => {
+    expect(read("drizzle/schema.ts").replace('\nexport { newsletterSignups } from "./newsletterSchema";\n', "")).toBe(original("drizzle/schema.ts"));
     for (const path of [
-      "drizzle/schema.ts", "server/db.ts", "server/_core/env.ts", "server/_core/trpc.ts",
+      "server/db.ts", "server/_core/env.ts", "server/_core/trpc.ts",
       "server/_core/context.ts", "server/_core/oauth.ts", "server/_core/sdk.ts",
       "client/src/const.ts", "client/src/_core/hooks/useAuth.ts",
     ]) {

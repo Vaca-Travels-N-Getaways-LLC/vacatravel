@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import BlackFridayOffer from "@/components/BlackFridayOffer";
 import HalloweenOffer from "@/components/HalloweenOffer";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import {
   Anchor,
   ArrowRight,
@@ -768,6 +769,7 @@ export default function Home() {
                 <a href={`mailto:${EMAIL}`} className="flex items-start gap-3 break-all text-white/72 transition-colors hover:text-white">
                   <Mail className="mt-0.5 size-4 shrink-0 text-[#e7cfa5]" /> {EMAIL}
                 </a>
+                <NewsletterSignup />
               </div>
             </div>
           </div>
