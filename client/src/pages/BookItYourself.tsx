@@ -96,7 +96,6 @@ export default function BookItYourself() {
         </div>
         <nav className="container flex items-center justify-center gap-5 pb-4 text-sm font-semibold text-[#234c4f]" aria-label="Primary navigation">
           <a href="/book-it-yourself" className="whitespace-nowrap transition-colors hover:text-[#c06e43]">Book it yourself</a>
-          <a href="/sports-concerts-shows" className="whitespace-nowrap transition-colors hover:text-[#c06e43]">Sports &amp; Shows</a>
         </nav>
       </header>
 
@@ -230,7 +229,6 @@ export default function BookItYourself() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e7cfa5]">Explore</p>
                 <nav className="mt-6 flex flex-col gap-3 text-sm text-white/65" aria-label="Footer navigation">
                   <a href="/book-it-yourself" className="transition-colors hover:text-white">Book it yourself</a>
-                  <a href="/sports-concerts-shows" className="transition-colors hover:text-white">Sports, Concerts &amp; Shows</a>
                 </nav>
               </div>
             </div>

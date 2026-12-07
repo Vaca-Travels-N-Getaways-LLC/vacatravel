@@ -1,16 +1,13 @@
 import type { Express } from "express";
 
-export const SPORTS_CONCERTS_SHOWS_URL = "https://ticketsforclients.com/?user=VacaTravelsandGetawaysGuest";
-
-// Standalone temporary client-side navigation, matching /travel-insurance.
-// No SPA, homepage, global metadata, tracking, or shared styles are changed.
+// Keep old bookmarks from reaching the removed partner referral.
 export const SPORTS_CONCERTS_SHOWS_HTML = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Sports, Concerts and Shows | Vaca Travels &amp; Getaways LLC</title>
+    <title>Page unavailable | Vaca Travels &amp; Getaways LLC</title>
     <style>
       :root { color-scheme: light; }
       * { box-sizing: border-box; }
@@ -28,28 +25,19 @@ export const SPORTS_CONCERTS_SHOWS_HTML = `<!doctype html>
   <body>
     <main>
       <p class="brand">Vaca Travels &amp; Getaways LLC</p>
-      <h1>Sports, Concerts and Shows</h1>
-      <p>You're being redirected to TicketsForClients.com to browse available seats.</p>
-      <a class="continue" href="${SPORTS_CONCERTS_SHOWS_URL}" rel="nofollow sponsored">Continue to TicketsForClients.com</a>
-      <noscript><p>JavaScript is disabled. Select the link above to continue.</p></noscript>
+      <h1>This booking option is no longer available.</h1>
+      <p>Please return to our website for travel planning.</p>
       <p class="back"><a href="/">Return to Vaca Travels &amp; Getaways LLC</a></p>
     </main>
-    <script>
-      try {
-        window.location.replace(${JSON.stringify(SPORTS_CONCERTS_SHOWS_URL)});
-      } catch (error) {
-        // Leave the visible partner link usable if automatic navigation is blocked.
-      }
-    </script>
   </body>
 </html>
 `;
 
 export function registerSportsConcertsShowsRedirect(app: Express) {
-  // Express's existing non-strict routing also handles the trailing slash.
+  // Preserve the registration boundary; both slash variants are now retired.
   app.get("/sports-concerts-shows", (_req, res) => {
     res.setHeader("X-Robots-Tag", "noindex, nofollow");
     res.setHeader("Cache-Control", "no-store");
-    res.status(200).type("html").send(SPORTS_CONCERTS_SHOWS_HTML);
+    res.status(410).type("html").send(SPORTS_CONCERTS_SHOWS_HTML);
   });
 }
