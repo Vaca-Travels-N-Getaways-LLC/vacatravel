@@ -238,7 +238,7 @@ export default function Home() {
             : "border-transparent bg-[#f8f3e8]"
         }`}
       >
-        <div className="container flex h-[76px] items-center justify-between">
+        <div className="container flex min-h-[76px] flex-wrap items-center justify-between lg:gap-y-3 lg:py-3 xl:flex-nowrap xl:gap-y-0 xl:py-0">
           <BrandMark />
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
@@ -246,6 +246,7 @@ export default function Home() {
               ["Offers", "#offers"],
               ["Services", "#services"],
               ["Book it yourself", "/book-it-yourself"],
+              ["Sports & Shows", "/sports-concerts-shows"],
               ["Become an agent", "#become-agent"],
               ["About", "#about"],
             ].map(([label, href]) => (
@@ -259,7 +260,7 @@ export default function Home() {
             ))}
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-3 lg:flex">
+          <div className="hidden shrink-0 items-center gap-3 lg:ml-auto lg:flex xl:ml-0">
             <a
               href={`tel:${PHONE_LINK}`}
               className="inline-flex min-h-11 whitespace-nowrap items-center gap-2 rounded-full border border-[#0c403b]/15 px-5 text-sm font-bold text-[#0c403b] transition-colors hover:border-[#0c403b] hover:bg-white"
@@ -289,8 +290,8 @@ export default function Home() {
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-[90] bg-[#0c403b] text-white lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
-          <div className="flex h-full flex-col px-6 py-6">
+        <div className="fixed inset-0 z-[90] overflow-y-auto bg-[#0c403b] text-white lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div className="flex min-h-full flex-col gap-6 px-6 py-6">
             <div className="flex items-center justify-between">
               <BrandMark light />
               <button
@@ -307,6 +308,7 @@ export default function Home() {
                 ["Featured offers", "#offers"],
                 ["Services", "#services"],
                 ["Book it yourself", "/book-it-yourself"],
+                ["Sports & Shows", "/sports-concerts-shows"],
                 ["Become an agent", "#become-agent"],
                 ["About", "#about"],
               ].map(([label, href], index) => (
@@ -750,6 +752,7 @@ export default function Home() {
                 <a href="#escapes" className="transition-colors hover:text-white">Escapes</a>
                 <a href="#services" className="transition-colors hover:text-white">Services</a>
                 <a href="/book-it-yourself" className="transition-colors hover:text-white">Book it yourself</a>
+                <a href="/sports-concerts-shows" className="transition-colors hover:text-white">Sports, Concerts &amp; Shows</a>
                 <a href="/policies" className="transition-colors hover:text-white">Customer policies</a>
                 <a href="#how-it-works" className="transition-colors hover:text-white">How it works</a>
                 <a href="#become-agent" className="transition-colors hover:text-white">Become a travel agent</a>

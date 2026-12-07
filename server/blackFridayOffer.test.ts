@@ -11,6 +11,7 @@ import {
   blackFridayActiveAt,
 } from "../client/src/lib/blackFridayPromotion";
 import { PROMOTION_END, promotionActiveAt } from "../client/src/lib/promotion";
+import { withoutSportsNavigation } from "./testUtils/sportsNavigationScope";
 
 // Real hooks for static rendering; a small mocked host exercises the effect in
 // this project's Node test environment without adding a DOM dependency.
@@ -200,7 +201,7 @@ describe("separate Black Friday agency promotion", () => {
     const path = "client/src/pages/Home.tsx";
     const home = readFileSync(path, "utf8");
     expect(home).toContain("            <BlackFridayOffer />\n            <HalloweenOffer />");
-    expect(home
+    expect(withoutSportsNavigation(path, home)
       .replace('import BlackFridayOffer from "@/components/BlackFridayOffer";\n', "")
       .replace("            <BlackFridayOffer />\n", "")
       .replace('import NewsletterSignup from "@/components/NewsletterSignup";\n', "")

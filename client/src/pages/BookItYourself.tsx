@@ -94,6 +94,10 @@ export default function BookItYourself() {
             </a>
           </div>
         </div>
+        <nav className="container flex items-center justify-center gap-5 pb-4 text-sm font-semibold text-[#234c4f]" aria-label="Primary navigation">
+          <a href="/book-it-yourself" className="whitespace-nowrap transition-colors hover:text-[#c06e43]">Book it yourself</a>
+          <a href="/sports-concerts-shows" className="whitespace-nowrap transition-colors hover:text-[#c06e43]">Sports &amp; Shows</a>
+        </nav>
       </header>
 
       <main id="main-content">
@@ -222,6 +226,13 @@ export default function BookItYourself() {
                 <img src="/manus-storage/vaca-logo-lockup_77f5c24d.png" alt="Vaca Travels & Getaways LLC" className="h-auto w-[240px] bg-[#0d131f] object-contain" />
               </a>
               <p className="mt-6 max-w-md text-sm leading-6 text-white/58">Book independently when you want to, and reach a real travel professional when you need one.</p>
+              <div className="mt-8">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e7cfa5]">Explore</p>
+                <nav className="mt-6 flex flex-col gap-3 text-sm text-white/65" aria-label="Footer navigation">
+                  <a href="/book-it-yourself" className="transition-colors hover:text-white">Book it yourself</a>
+                  <a href="/sports-concerts-shows" className="transition-colors hover:text-white">Sports, Concerts &amp; Shows</a>
+                </nav>
+              </div>
             </div>
             <div className="md:justify-self-end">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e7cfa5]">Contact</p>
