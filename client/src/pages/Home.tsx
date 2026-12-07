@@ -25,6 +25,7 @@ import {
   ShieldCheck,
   ShipWheel,
   Sparkles,
+  Ticket,
   UsersRound,
   X,
   Youtube,
@@ -532,6 +533,22 @@ export default function Home() {
                     <p className="mt-3 text-sm leading-6 text-white/65">{description}</p>
                   </article>
                 ))}
+                <article className="group bg-[#154b43] p-7 transition-colors duration-200 hover:bg-[#1b584e] sm:col-span-2 sm:p-9" aria-labelledby="sports-ticket-card-title">
+                  <div className="grid size-12 place-items-center rounded-full bg-[#e7cfa5] text-[#0c403b] transition-transform duration-200 group-hover:-rotate-6">
+                    <Ticket aria-hidden="true" className="size-5" strokeWidth={1.8} />
+                  </div>
+                  <h3 id="sports-ticket-card-title" className="mt-8 font-display text-2xl font-medium">Sports, Concerts &amp; Shows</h3>
+                  <p className="mt-3 text-sm leading-6 text-white/65">Browse sports, concert and show tickets through TicketsForClients.com. No Vaca Travels sign-in required.</p>
+                  <a
+                    href="https://ticketsforclients.com/?user=VacaTravelsandGetawaysGuest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#e7cfa5] transition-colors hover:text-white"
+                  >
+                    Browse tickets
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </a>
+                </article>
               </div>
             </div>
           </div>

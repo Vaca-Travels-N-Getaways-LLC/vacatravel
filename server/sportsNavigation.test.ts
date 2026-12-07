@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { describe, expect, it, vi } from "vitest";
+import { withoutTicketCard } from "./testUtils/sportsNavigationScope";
 
 // Only external/authenticated child panels are stubbed: the real page headers,
 // footers, link labels and destinations are rendered and asserted below.
@@ -45,7 +46,36 @@ for (const [name, Page] of [["Home", Home], ["Book It Yourself", BookItYourself]
   });
 }
 
-describe("navigation-only scope", () => {
+describe("homepage ticket booking card", () => {
+  function serviceCards() {
+    const html = renderToStaticMarkup(React.createElement(Home));
+    const section = html.match(/<section\b[^>]*id="services"[^>]*>([\s\S]*?)<\/section>/)![1];
+    return [...section.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1]);
+  }
+
+  it("keeps the four travel services and adds one sports, concerts and shows card after them", () => {
+    const cards = serviceCards();
+    expect(cards).toHaveLength(5);
+    const titles = cards.map(card => card.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/)![1].replace(/&amp;/g, "&"));
+    expect(titles.slice(0, 4)).toEqual(["Flights", "Hotels & resorts", "Cruises", "Car rentals"]);
+    expect(titles[4]).toMatch(/Sports.*Concerts.*Shows/);
+  });
+
+  it("provides signed-out visitors a visible direct referral link in a safely isolated new tab", () => {
+    const card = serviceCards()[4];
+    expect(card, "Missing ticket booking card").toBeDefined();
+    const link = card.match(/<a\b([^>]*)>([\s\S]*?)<\/a>/)!;
+    expect(link, "Missing ticket booking link").not.toBeNull();
+    expect(link[1]).toContain('href="https://ticketsforclients.com/?user=VacaTravelsandGetawaysGuest"');
+    expect(link[1]).toContain('target="_blank"');
+    expect(link[1]).toMatch(/rel="(?=[^"]*\bnoopener\b)(?=[^"]*\bnoreferrer\b)[^"]+"/);
+    expect(link[2].replace(/<[^>]*>/g, "").trim()).toBe("Browse tickets");
+    expect(card).toContain("TicketsForClients.com");
+    expect(card).toContain("No Vaca Travels sign-in required.");
+  });
+});
+
+describe("approved ticket additions scope", () => {
   const original = (path: string) => execFileSync("git", ["show", `5dd89b2:${path}`], { encoding: "utf8" });
 
   it("leaves the published redirect source byte-for-byte unchanged", () => {
@@ -55,7 +85,7 @@ describe("navigation-only scope", () => {
   it.each(["Home", "BookItYourself"])("preserves all main content and existing links in %s", name => {
     const path = `client/src/pages/${name}.tsx`;
     const before = original(path);
-    const after = readFileSync(path, "utf8");
+    const after = withoutTicketCard(path, readFileSync(path, "utf8"));
     const main = (source: string) => source.match(/      <main id="main-content">[\s\S]*?      <\/main>/)![0];
     expect(main(after)).toBe(main(before));
     // All existing imports, data, business rules and component functions before

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { withoutTicketCard } from "./testUtils/sportsNavigationScope";
 
 function read(path: string) { return readFileSync(path, "utf8"); }
 function original(path: string) { return execFileSync("git", ["show", `13c70366:${path}`], { encoding: "utf8" }); }
@@ -23,8 +24,9 @@ function imageSources(text: string) { return [...text.matchAll(/src="([^"]+)"/g)
 describe("original-site preservation and public booking with optional planner membership", () => {
   it("preserves every existing homepage JSX text and external link; new offer copy stays inside its component", () => {
     const path = "client/src/pages/Home.tsx";
-    expect(jsxCopy(read(path)).filter(text => text !== "Sports, Concerts &amp; Shows")).toEqual(jsxCopy(original(path)));
-    expect(partners(read(path))).toEqual(partners(original(path)));
+    const unchanged = withoutTicketCard(path, read(path));
+    expect(jsxCopy(unchanged).filter(text => text !== "Sports, Concerts &amp; Shows")).toEqual(jsxCopy(original(path)));
+    expect(partners(unchanged)).toEqual(partners(original(path)));
     expect(imageSources(read(path))).toEqual(imageSources(original(path)));
     expect(read(path)).toContain("<BlackFridayOffer");
     expect(read(path)).toContain("<HalloweenOffer");
