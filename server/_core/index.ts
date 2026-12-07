@@ -10,6 +10,7 @@ import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { registerStripeWebhook } from "../stripeWebhook";
 import { registerTravelInsuranceRedirect } from "../travelInsurance";
+import { registerSportsConcertsShowsRedirect } from "../sportsConcertsShows";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -34,6 +35,7 @@ async function startServer() {
   const app = express();
   const server = createServer(app);
   registerTravelInsuranceRedirect(app);
+  registerSportsConcertsShowsRedirect(app);
   registerStripeWebhook(app);
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));

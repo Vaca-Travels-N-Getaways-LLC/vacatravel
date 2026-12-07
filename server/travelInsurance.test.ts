@@ -89,7 +89,9 @@ describe("temporary travel insurance redirect", () => {
         .replace("  newsletter: newsletterRouter,\n", ""));
       if (path === "server/_core/index.ts") actual = Buffer.from(actual.toString()
         .replace('import { registerTravelInsuranceRedirect } from "../travelInsurance";\n', "")
-        .replace("  registerTravelInsuranceRedirect(app);\n", ""));
+        .replace("  registerTravelInsuranceRedirect(app);\n", "")
+        .replace('import { registerSportsConcertsShowsRedirect } from "../sportsConcertsShows";\n', "")
+        .replace("  registerSportsConcertsShowsRedirect(app);\n", ""));
       expect(actual.equals(expected), path).toBe(true);
     }
   });

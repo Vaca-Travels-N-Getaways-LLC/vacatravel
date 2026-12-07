@@ -1,0 +1,7 @@
+# Sports, Concerts and Shows redirect
+
+- [x] Add only a standalone page at `/sports-concerts-shows` and `/sports-concerts-shows/`, matching the existing `/travel-insurance` brand colors, typography and responsive layout. Headline: `Sports, Concerts and Shows`. Supporting line: `You're being redirected to TicketsForClients.com to browse available seats.` Immediately call `window.location.replace` with exactly `https://ticketsforclients.com/?user=VacaTravelsandGetawaysGuest`; keep a visible fallback link if navigation is blocked or JavaScript is disabled. Send noindex/nofollow and non-cacheable HTML.
+- [x] Leave every other page, offer, price and style exactly as it is. Do not add a services card, footer link or any other home-page change; the earlier services-card request is superseded. Preserve existing newsletter, insurance redirect, tracking, contacts, member data and billing.
+- [ ] Run existing tests, typecheck, production build and diff checks; save a checkpoint in the original project, publish, and verify the live headline and exact destination at `https://vacatravel.xyz/sports-concerts-shows`, including the trailing-slash variant.
+
+Validation: 222 tests across 12 files, `pnpm check`, `pnpm build` and `git diff --check` passed. Both preview variants return HTTP 200 with the exact headline, immediate fixed redirect, no-store and noindex/nofollow. An independent read-only review found no issues, and preservation tests compare all existing client source files byte-for-byte with checkpoint 8ccb175e. Publication/live verification is pending.
