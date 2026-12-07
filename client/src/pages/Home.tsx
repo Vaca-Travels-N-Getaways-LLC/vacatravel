@@ -291,7 +291,7 @@ export default function Home() {
 
       {menuOpen && (
         <div className="fixed inset-0 z-[90] overflow-y-auto bg-[#0c403b] text-white lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
-          <div className="flex min-h-full flex-col gap-6 px-6 py-6">
+          <div className="flex min-h-full flex-col gap-6 px-3 py-6 min-[360px]:px-6">
             <div className="flex items-center justify-between">
               <BrandMark light />
               <button

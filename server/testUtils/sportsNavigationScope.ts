@@ -9,7 +9,7 @@ export function withoutSportsNavigation(path: string, source: string) {
     replace('className="container flex min-h-[76px] flex-wrap items-center justify-between lg:gap-y-3 lg:py-3 xl:flex-nowrap xl:gap-y-0 xl:py-0"', 'className="container flex h-[76px] items-center justify-between"');
     replace('className="hidden shrink-0 items-center gap-3 lg:ml-auto lg:flex xl:ml-0"', 'className="hidden shrink-0 items-center gap-3 lg:flex"');
     replace('className="fixed inset-0 z-[90] overflow-y-auto bg-[#0c403b] text-white lg:hidden"', 'className="fixed inset-0 z-[90] bg-[#0c403b] text-white lg:hidden"');
-    replace('className="flex min-h-full flex-col gap-6 px-6 py-6"', 'className="flex h-full flex-col px-6 py-6"');
+    replace('className="flex min-h-full flex-col gap-6 px-3 py-6 min-[360px]:px-6"', 'className="flex h-full flex-col px-6 py-6"');
     replace('\n              ["Sports & Shows", "/sports-concerts-shows"],\n', '\n');
     replace('\n                ["Sports & Shows", "/sports-concerts-shows"],\n', '\n');
     replace('                <a href="/sports-concerts-shows" className="transition-colors hover:text-white">Sports, Concerts &amp; Shows</a>\n');
