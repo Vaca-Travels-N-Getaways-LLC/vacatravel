@@ -8,6 +8,7 @@
     { "path": "/subscription-policy", "title": "Subscription Policy" },
     { "path": "/cancellation-policy", "title": "Cancellation Policy" },
     { "path": "/refund-policy", "title": "Refund Policy" },
-    { "path": "/travel-insurance", "title": "Travel Insurance" }
+    { "path": "/travel-insurance", "title": "Travel Insurance" },
+    { "path": "/sports-concerts-shows", "title": "Sports, Concerts and Shows" }
   ]
 }
