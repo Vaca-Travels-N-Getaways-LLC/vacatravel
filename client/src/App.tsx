@@ -1,5 +1,6 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { usePageSeo } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import DashboardLayout from "./components/DashboardLayout";
@@ -16,6 +17,7 @@ function MemberRoute() {
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
+  usePageSeo();
   return (
     <Switch>
       <Route path={"/"} component={Home} />

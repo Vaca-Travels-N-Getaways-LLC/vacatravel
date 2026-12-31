@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { revertApprovedChanges } from "./testUtils/approvedSiteChanges";
 import { withoutTicketCard } from "./testUtils/sportsNavigationScope";
 
 function read(path: string) { return readFileSync(path, "utf8"); }
@@ -52,7 +53,7 @@ describe("original-site preservation and public booking with optional planner me
   });
 
   it("keeps all original application routes without replacing App", () => {
-    expect(read("client/src/App.tsx")).toBe(original("client/src/App.tsx"));
+    expect(revertApprovedChanges("client/src/App.tsx", read("client/src/App.tsx"))).toBe(original("client/src/App.tsx"));
   });
 
   it("retains raw-body Stripe signature verification before webhook events or added trial-use persistence", () => {

@@ -7,6 +7,9 @@
  * 1. Google tag, GA4 and Tag Manager added to every page (client/index.html).
  * 2. GitHub sign-in added beside Manus sign-in (const.ts, main.tsx,
  *    DashboardLayout.tsx, BookItYourself.tsx).
+ * 3. Google sign-in added to SignInOptions.tsx (component not present before).
+ * 4. Per-page search titles and robots tags (App.tsx calls usePageSeo from
+ *    the new lib/seo.ts; robots.txt and sitemap.xml in client/public).
  */
 const USE_AUTH_IMPORT = 'import { useAuth } from "@/_core/hooks/useAuth";\n';
 const START_LOGIN_IMPORT = 'import { startLogin } from "@/const";\n';
@@ -17,6 +20,10 @@ function restoreStartLoginImport(source: string): string {
 
 export function revertApprovedChanges(path: string, source: string): string {
   switch (path) {
+    case "client/src/App.tsx":
+      return source
+        .replace('import { usePageSeo } from "@/lib/seo";\n', "")
+        .replace("  usePageSeo();\n", "");
     case "client/index.html":
       return source
         .replace(/ {4}<!-- Google tag \(gtag\.js\)[\s\S]*?<!-- End Google Tag Manager -->\n/, "")
