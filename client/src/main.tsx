@@ -8,6 +8,7 @@ import App from "./App";
 import { startLogin } from "./const";
 import "./index.css";
 import { installSeasonalTheme } from "./lib/seasonalTheme";
+import { toast } from "sonner";
 
 const queryClient = new QueryClient();
 
@@ -75,6 +76,20 @@ const trpcClient = trpc.createClient({
 
 const removeSeasonalTheme = installSeasonalTheme();
 if (import.meta.hot) import.meta.hot.dispose(removeSeasonalTheme);
+
+// The OAuth callback redirects here with ?signin_error= when a sign-in was
+// cancelled (access_denied) or failed (server_error).
+const signInError = new URLSearchParams(window.location.search).get("signin_error");
+if (signInError) {
+  const message =
+    signInError === "access_denied"
+      ? "Sign-in was cancelled. Choose a method to try again."
+      : "Sign-in didn't finish. Please try again.";
+  window.setTimeout(() => toast.error(message), 300);
+  const url = new URL(window.location.href);
+  url.searchParams.delete("signin_error");
+  window.history.replaceState({}, "", url.toString());
+}
 
 createRoot(document.getElementById("root")!).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>

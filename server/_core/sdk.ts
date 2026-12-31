@@ -2,6 +2,7 @@ import { AXIOS_TIMEOUT_MS, COOKIE_NAME, ONE_YEAR_MS, decodeOAuthState } from "@s
 import { ForbiddenError } from "@shared/_core/errors";
 import axios, { type AxiosInstance } from "axios";
 import { parse as parseCookieHeader } from "cookie";
+import { randomUUID } from "node:crypto";
 import type { Request } from "express";
 import { SignJWT, jwtVerify } from "jose";
 import type { User } from "../../drizzle/schema";
@@ -27,6 +28,13 @@ export type SessionPayload = {
 const EXCHANGE_TOKEN_PATH = `/webdev.v1.WebDevAuthPublicService/ExchangeToken`;
 const GET_USER_INFO_PATH = `/webdev.v1.WebDevAuthPublicService/GetUserInfo`;
 const GET_USER_INFO_WITH_JWT_PATH = `/webdev.v1.WebDevAuthPublicService/GetUserInfoWithJwt`;
+const START_PROVIDER_LOGIN_PATH = `/webdev.v1.WebDevAuthPublicService/StartProviderLogin`;
+
+/** Platform login providers other than Manus. */
+export type ProviderLoginProvider =
+  | "WEBDEV_LOGIN_PROVIDER_GITHUB"
+  | "WEBDEV_LOGIN_PROVIDER_GOOGLE"
+  | "WEBDEV_LOGIN_PROVIDER_MICROSOFT";
 
 class OAuthService {
   constructor(private client: ReturnType<typeof axios.create>) {
@@ -253,6 +261,42 @@ class SDKServer {
       platform: loginMethod,
       loginMethod,
     } as GetUserInfoWithJwtResponse;
+  }
+
+  /**
+   * Begin a Google / Microsoft / GitHub sign-in. The platform proves the
+   * caller is this app's server through a short-lived HS256 client assertion.
+   */
+  async startProviderLogin(
+    provider: ProviderLoginProvider,
+    redirectUri: string,
+    state: string
+  ): Promise<string> {
+    const assertion = await new SignJWT({})
+      .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+      .setIssuer(ENV.appId)
+      .setSubject(ENV.appId)
+      .setAudience(ENV.oAuthServerUrl)
+      .setJti(randomUUID())
+      .setExpirationTime(Math.floor(Date.now() / 1000) + 120)
+      .sign(this.getSessionSecret());
+
+    const { data } = await this.client.post<{ redirectUrl: string }>(
+      START_PROVIDER_LOGIN_PATH,
+      {
+        projectId: ENV.appId,
+        provider,
+        redirectUri,
+        state,
+        clientAssertionType: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+        clientAssertion: assertion,
+      }
+    );
+
+    if (!data?.redirectUrl || !/^https:\/\//.test(data.redirectUrl)) {
+      throw new Error("StartProviderLogin returned no redirect URL");
+    }
+    return data.redirectUrl;
   }
 
   async authenticateRequest(req: Request): Promise<AuthenticatedUser> {

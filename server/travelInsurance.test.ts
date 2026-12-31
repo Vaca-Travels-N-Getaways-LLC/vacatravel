@@ -9,6 +9,7 @@ import {
   TRAVEL_INSURANCE_HTML,
   TRAVEL_INSURANCE_URL,
 } from "./travelInsurance";
+import { revertApprovedChanges } from "./testUtils/approvedSiteChanges";
 
 describe("temporary travel insurance redirect", () => {
   let server: Server;
@@ -82,6 +83,7 @@ describe("temporary travel insurance redirect", () => {
     for (const path of paths) {
       const expected = execFileSync("git", ["show", `1b49252a:${path}`]);
       let actual = readFileSync(path);
+      actual = Buffer.from(revertApprovedChanges(path, actual.toString()));
       if (path === "drizzle/schema.ts") actual = Buffer.from(actual.toString()
         .replace('\nexport { newsletterSignups } from "./newsletterSchema";\n', ""));
       if (path === "server/routers.ts") actual = Buffer.from(actual.toString()

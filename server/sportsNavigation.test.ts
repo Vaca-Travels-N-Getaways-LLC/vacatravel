@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { describe, expect, it, vi } from "vitest";
 import { withoutTicketCard } from "./testUtils/sportsNavigationScope";
+import { revertApprovedChanges } from "./testUtils/approvedSiteChanges";
 
 // Only external/authenticated child panels are stubbed: the real page headers,
 // footers, link labels and destinations are rendered and asserted below.
@@ -85,7 +86,7 @@ describe("approved ticket additions scope", () => {
   it.each(["Home", "BookItYourself"])("preserves all main content and existing links in %s", name => {
     const path = `client/src/pages/${name}.tsx`;
     const before = original(path);
-    const after = withoutTicketCard(path, readFileSync(path, "utf8"));
+    const after = revertApprovedChanges(path, withoutTicketCard(path, readFileSync(path, "utf8")));
     const main = (source: string) => source.match(/      <main id="main-content">[\s\S]*?      <\/main>/)![0];
     expect(main(after)).toBe(main(before));
     // All existing imports, data, business rules and component functions before

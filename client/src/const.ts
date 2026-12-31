@@ -29,3 +29,26 @@ export const startLogin = () => {
 
   window.location.href = url.toString();
 };
+
+export type ProviderName = "github" | "google" | "microsoft";
+
+/**
+ * Whether this page is running inside another frame (such as the embedded
+ * Preview). Provider sign-in pages refuse to render in a frame.
+ */
+export const isEmbeddedFrame = () => {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+};
+
+// Start a Google / Microsoft / GitHub sign-in through the app's own server
+// route, which sets the one-time nonce cookie and redirects to the provider.
+// Returns false (and navigates nowhere) when running inside a frame.
+export const startProviderLogin = (provider: ProviderName): boolean => {
+  if (isEmbeddedFrame()) return false;
+  window.location.href = `/api/oauth/provider/${provider}`;
+  return true;
+};

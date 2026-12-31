@@ -1,7 +1,7 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { startLogin } from "@/const";
 import { EXPEDITIONS_PARTNER_URL } from "@shared/booking";
 import MembershipPlans from "@/components/MembershipPlans";
+import SignInOptions, { SignInMenu } from "@/components/SignInOptions";
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,7 +12,6 @@ import {
   Globe2,
   Ghost,
   Loader2,
-  LockKeyhole,
   LogOut,
   Mail,
   Map,
@@ -85,9 +84,7 @@ export default function BookItYourself() {
                 </button>
               </>
             ) : (
-              <button type="button" onClick={startLogin} className="button-outline">
-                <LockKeyhole className="size-4" /> Sign in
-              </button>
+              <SignInMenu />
             )}
             <a href={`tel:${PHONE_LINK}`} className="button-primary hidden md:inline-flex">
               <Phone className="size-4" /> {PHONE_DISPLAY}
@@ -170,7 +167,12 @@ export default function BookItYourself() {
               {isAuthenticated ? (
                 <a href="/member" className="button-accent mt-7 w-full">My saved trips <ArrowUpRight className="size-4" /></a>
               ) : (
-                <button type="button" onClick={startLogin} disabled={authLoading} className="button-accent mt-7 w-full"><LockKeyhole className="size-4" /> Sign in to view saved trips</button>
+                <SignInOptions
+                  className="mt-7"
+                  tone="dark"
+                  disabled={authLoading}
+                  manusLabel="Sign in to view saved trips"
+                />
               )}
             </div>
           </div>

@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { registerSportsConcertsShowsRedirect, SPORTS_CONCERTS_SHOWS_HTML, SPORTS_CONCERTS_SHOWS_URL } from "./sportsConcertsShows";
 import { TRAVEL_INSURANCE_HTML } from "./travelInsurance";
 import { withoutSportsNavigation } from "./testUtils/sportsNavigationScope";
+import { revertApprovedChanges } from "./testUtils/approvedSiteChanges";
 
 const exactDestination = "https://ticketsforclients.com/?user=VacaTravelsandGetawaysGuest";
 
@@ -83,7 +84,7 @@ describe("standalone Sports, Concerts and Shows redirect", () => {
     const paths = execFileSync("git", ["ls-tree", "-r", "--name-only", "8ccb175e", "client/src", "client/index.html", "server/travelInsurance.ts", "server/products.ts", "server/plannerCheckout.ts"]).toString().trim().split("\n");
     for (const path of paths) {
       const expected = execFileSync("git", ["show", `8ccb175e:${path}`]);
-      const actual = Buffer.from(withoutSportsNavigation(path, readFileSync(path, "utf8")));
+      const actual = Buffer.from(revertApprovedChanges(path, withoutSportsNavigation(path, readFileSync(path, "utf8"))));
       expect(actual.equals(expected), path).toBe(true);
     }
   });

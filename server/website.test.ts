@@ -36,11 +36,19 @@ describe("original-site preservation and public booking with optional planner me
     expect(read("drizzle/schema.ts").replace('\nexport { newsletterSignups } from "./newsletterSchema";\n', "")).toBe(original("drizzle/schema.ts"));
     for (const path of [
       "server/db.ts", "server/_core/env.ts", "server/_core/trpc.ts",
-      "server/_core/context.ts", "server/_core/oauth.ts", "server/_core/sdk.ts",
-      "client/src/const.ts", "client/src/_core/hooks/useAuth.ts",
+      "server/_core/context.ts", "client/src/_core/hooks/useAuth.ts",
     ]) {
       expect(read(path), path).toBe(original(path));
     }
+    // Approved change: GitHub sign-in was added beside the original Manus flow,
+    // which must still be intact in the same files.
+    const oauth = read("server/_core/oauth.ts");
+    expect(oauth).toContain('app.get("/api/oauth/callback"');
+    expect(oauth).toContain("sdk.exchangeCodeForToken");
+    expect(oauth).toContain("res.cookie(COOKIE_NAME, sessionToken");
+    expect(read("server/_core/sdk.ts")).toContain("/webdev.v1.WebDevAuthPublicService/ExchangeToken");
+    expect(read("server/_core/sdk.ts")).toContain("/webdev.v1.WebDevAuthPublicService/GetUserInfoWithJwt");
+    expect(read("client/src/const.ts")).toContain("app-auth");
   });
 
   it("keeps all original application routes without replacing App", () => {

@@ -1,6 +1,6 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { startLogin } from "@/const";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import SignInOptions from "@/components/SignInOptions";
 import {
   Sidebar,
   SidebarContent,
@@ -42,7 +42,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <img src="/manus-storage/vaca-logo-monogram_51136280.png" alt="" className="mx-auto size-16 rounded-xl" />
           <h1 className="mt-7 font-display text-5xl leading-none">Your planner is private.</h1>
           <p className="mx-auto mt-5 max-w-sm text-sm leading-6 text-white/65">Sign in to access your saved trips and private planning notes. Expedition booking is available without signing in.</p>
-          <button type="button" onClick={startLogin} className="button-accent mt-8 w-full">Sign in to continue</button>
+          <SignInOptions className="mt-8" tone="dark" manusLabel="Sign in to continue" />
           <a href="/" className="mt-5 inline-block text-xs font-bold uppercase tracking-[0.16em] text-white/55 hover:text-white">Back to website</a>
         </div>
       </div>
