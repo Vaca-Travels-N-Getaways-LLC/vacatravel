@@ -83,9 +83,10 @@ describe("original-site preservation and public booking with optional planner me
     expect(page).toContain('href={EXPEDITIONS_PARTNER_URL}');
     expect(page).toContain('target="_blank" rel="noopener noreferrer"');
     expect(page).toContain("No subscription or sign-in is required to browse and book. Travel purchases are paid directly to the partner.");
-    expect(page).toContain("Expedition booking does not require sign-in or membership.");
-    expect(page).toContain("Your existing records remain viewable after membership ends.");
-    expect(page).toContain("Sign in to view saved trips");
+    // Owner request: sign-in removed from the website; the planner now points to contact.
+    expect(page).toContain("Planner memberships are available by arrangement — contact us to get started.");
+    expect(page).not.toContain("Sign in to view saved trips");
+    expect(page).not.toContain("SignInOptions");
     // Membership checkout is isolated in the new component, not coupled to the public booking link.
     expect(page).not.toMatch(/createCheckout|confirmCheckout|subscription\.status/);
     expect(read("shared/booking.ts")).toContain("https://www.expeditions.com?insider=g285k-vaca-travels--getaways-llc");
@@ -121,7 +122,9 @@ describe("original-site preservation and public booking with optional planner me
     expect(membership).toContain("trpc.subscription.createCheckout.useMutation");
     expect(membership).toContain("trpc.subscription.confirmCheckout.useMutation");
     expect(membership).toContain("trpc.subscription.createPortal.useMutation");
-    expect(membership).toMatch(/if\s*\(!isAuthenticated\)\s*\{\s*startLogin\(\);\s*return;/);
+    // Signed-out visitors are sent to contact email instead of a sign-in page.
+    expect(membership).toMatch(/if\s*\(!isAuthenticated\)\s*\{\s*window\.location\.href = MEMBERSHIP_MAILTO;\s*return;/);
+    expect(membership).not.toContain("startLogin");
     expect(membership).toMatch(/if\s*\(!acceptedTerms\)\s*\{/);
     expect(membership).toMatch(/checkout\.mutate\(\{\s*priceId,\s*acceptedTerms:\s*true\s*\}/);
     expect(membership).toContain('type="checkbox" checked={acceptedTerms}');

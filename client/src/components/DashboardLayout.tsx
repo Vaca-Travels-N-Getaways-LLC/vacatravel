@@ -1,6 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import SignInOptions from "@/components/SignInOptions";
 import {
   Sidebar,
   SidebarContent,
@@ -41,8 +40,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="w-full max-w-lg rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-8 text-center shadow-2xl sm:p-12">
           <img src="/manus-storage/vaca-logo-monogram_51136280.png" alt="" className="mx-auto size-16 rounded-xl" />
           <h1 className="mt-7 font-display text-5xl leading-none">Your planner is private.</h1>
-          <p className="mx-auto mt-5 max-w-sm text-sm leading-6 text-white/65">Sign in to access your saved trips and private planning notes. Expedition booking is available without signing in.</p>
-          <SignInOptions className="mt-8" tone="dark" manusLabel="Sign in to continue" />
+          <p className="mx-auto mt-5 max-w-sm text-sm leading-6 text-white/65">This planner is private. Planner access is available by arrangement — contact Vaca Travels to get started.</p>
           <a href="/" className="mt-5 inline-block text-xs font-bold uppercase tracking-[0.16em] text-white/55 hover:text-white">Back to website</a>
         </div>
       </div>

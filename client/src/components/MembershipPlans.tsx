@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { ArrowUpRight, Check, Compass, CreditCard, Loader2, LockKeyhole } from "lucide-react";
+import { ArrowUpRight, Check, Compass, CreditCard, Loader2, Mail } from "lucide-react";
 import { toast } from "sonner";
+
+const MEMBERSHIP_MAILTO = "mailto:Vtng25@vacatravelgetawaysllc.com?subject=Planner%20membership";
 
 export default function MembershipPlans() {
   const { isAuthenticated, loading: authLoading, user } = useAuth();
@@ -43,7 +44,7 @@ export default function MembershipPlans() {
     });
   };
   const choosePlan = (priceId: string) => {
-    if (!isAuthenticated) { startLogin(); return; }
+    if (!isAuthenticated) { window.location.href = MEMBERSHIP_MAILTO; return; }
     if (!acceptedTerms) { toast.error("Please review and accept the trial and renewal terms."); return; }
     const popup = window.open("about:blank", "_blank");
     if (popup) popup.opener = null;
@@ -93,7 +94,7 @@ export default function MembershipPlans() {
                   <h3 className="mt-6 font-display text-5xl text-[#0c403b]">${plan.unitAmount / 100}<span className="ml-1 font-sans text-sm text-[#496366]">/{plan.interval === "month" ? "month" : "year"}</span></h3>
                   <p className="mt-4 text-sm font-semibold text-[#0c403b]">{trialEligible ? `First ${catalog.data?.trialDays ?? 30} days free, then standard-price automatic renewal.` : "Standard-price automatic renewal. No repeat trial."}</p>
                   <ul className="mt-6 space-y-3 text-sm text-[#496366]">{["Save and edit trips", "Private planning notes", "View existing records after cancellation"].map(benefit => <li key={benefit} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-[#947047]" /> {benefit}</li>)}</ul>
-                  <button type="button" disabled={checking || checkout.isPending || unavailable || (isAuthenticated && !acceptedTerms)} onClick={() => choosePlan(plan.priceId)} className="button-primary mt-8 w-full disabled:opacity-50">{checkout.isPending ? <Loader2 className="size-4 animate-spin" /> : !isAuthenticated ? <LockKeyhole className="size-4" /> : <ArrowUpRight className="size-4" />}{!isAuthenticated ? "Sign in to choose a plan" : trialEligible ? "Start 30-day free trial" : "Subscribe at standard price"}</button>
+                  <button type="button" disabled={checking || checkout.isPending || unavailable || (isAuthenticated && !acceptedTerms)} onClick={() => choosePlan(plan.priceId)} className="button-primary mt-8 w-full disabled:opacity-50">{checkout.isPending ? <Loader2 className="size-4 animate-spin" /> : !isAuthenticated ? <Mail className="size-4" /> : <ArrowUpRight className="size-4" />}{!isAuthenticated ? "Contact us to join" : trialEligible ? "Start 30-day free trial" : "Subscribe at standard price"}</button>
                 </article>
               ))}
             </div>

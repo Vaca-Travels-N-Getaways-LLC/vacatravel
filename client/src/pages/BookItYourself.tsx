@@ -1,7 +1,6 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { EXPEDITIONS_PARTNER_URL } from "@shared/booking";
 import MembershipPlans from "@/components/MembershipPlans";
-import SignInOptions, { SignInMenu } from "@/components/SignInOptions";
 import {
   ArrowLeft,
   ArrowRight,
@@ -83,9 +82,7 @@ export default function BookItYourself() {
                   <LogOut className="size-4" />
                 </button>
               </>
-            ) : (
-              <SignInMenu />
-            )}
+            ) : null}
             <a href={`tel:${PHONE_LINK}`} className="button-primary hidden md:inline-flex">
               <Phone className="size-4" /> {PHONE_DISPLAY}
             </a>
@@ -158,7 +155,7 @@ export default function BookItYourself() {
             <div>
               <p className="eyebrow">Your own space to plan</p>
               <h2 className="section-title mt-5">Keep the details. <span className="italic text-[#947047]">Enjoy the journey.</span></h2>
-              <p className="mt-6 max-w-2xl text-base leading-7 text-[#496366]">Keep trips and private planning notes in your personal planner. Sign-in protects your saved information; an active membership or trial enables saving and editing. Your existing records remain viewable after membership ends. Expedition booking does not require sign-in or membership.</p>
+              <p className="mt-6 max-w-2xl text-base leading-7 text-[#496366]">Keep trips and private planning notes in your personal planner. Planner memberships are available by arrangement — contact us to get started. Expedition booking remains free and open to everyone.</p>
             </div>
             <div className="booking-planner-card rounded-[1.5rem] bg-[#0c403b] p-8 text-white sm:p-10">
               <Compass className="size-8 text-[#e7cfa5]" strokeWidth={1.2} />
@@ -167,12 +164,9 @@ export default function BookItYourself() {
               {isAuthenticated ? (
                 <a href="/member" className="button-accent mt-7 w-full">My saved trips <ArrowUpRight className="size-4" /></a>
               ) : (
-                <SignInOptions
-                  className="mt-7"
-                  tone="dark"
-                  disabled={authLoading}
-                  manusLabel="Sign in to view saved trips"
-                />
+                <a href={smsLink("Hi Vaca Travels! I’d like to join the travel planner.")} className="button-secondary-light mt-7 w-full">
+                  <MessageCircle className="size-4" /> Ask about the planner
+                </a>
               )}
             </div>
           </div>

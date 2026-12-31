@@ -1,7 +1,6 @@
 import { ArrowLeft, CreditCard, LockKeyhole, Mail, RefreshCcw, ShieldCheck } from "lucide-react";
 import { useEffect } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
@@ -156,5 +155,5 @@ function ExistingBilling() {
     onSuccess: ({ url }) => window.open(url, "_blank", "noopener,noreferrer"),
     onError: error => toast.error(error.message),
   });
-  return <button type="button" disabled={loading || portal.isPending} onClick={() => isAuthenticated ? portal.mutate() : startLogin()} className="button-outline">Manage existing billing</button>;
+  return <button type="button" disabled={loading || portal.isPending} onClick={() => isAuthenticated ? portal.mutate() : (window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Manage billing")}`)} className="button-outline">Manage existing billing</button>;
 }
